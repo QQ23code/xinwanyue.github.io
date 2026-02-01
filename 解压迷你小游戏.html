@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>解压迷你游戏 | 5个简单小游戏放松心情</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Comfortaa:wght@400;500;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --game1: #6a89cc;
+            --game2: #78e08f;
+            --game3: #f8c291;
+            --game4: #e55039;
+            --game5: #4a69bd;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-family: 'Comfortaa', cursive;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--game1), var(--game2), var(--game3), var(--game4), var(--game5));
+            border-radius: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        
+        /* 游戏选择器 */
+        .game-selector {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .game-tab {
+            padding: 15px 25px;
+            background: white;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .game-tab:hover {
+            transform: translateY(-5px);
+        }
+        
+        .game-tab.active {
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .game-tab.game1.active { background-color: var(--game1); }
+        .game-tab.game2.active { background-color: var(--game2); }
+        .game-tab.game3.active { background-color: var(--game3); }
+        .game-tab.game4.active { background-color: var(--game4); }
+        .game-tab.game5.active { background-color: var(--game5); }
+        
+        /* 游戏容器 */
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            min-height: 500px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .game-content.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .game-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .game-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat {
+            background: #f8f9fa;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 游戏1: 捏泡泡 */
+        #game1 .game-title { color: var(--game1); }
+        
+        .bubble-area {
+            width: 100%;
+            height: 450px;
+            background: #f0f8ff;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #e6f2ff;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 -8px 10px rgba(0, 0, 0, 0.2);
+            user-select: none;
+            z-index: 1;
+        }
+        
+        .bubble:hover {
+            transform: scale(1.1);
+        }
+        
+        .bubble.popped {
+            animation: pop 0.3s forwards;
+        }
+        
+        @keyframes pop {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        
+        /* 游戏2: 消除负能量词汇 */
+        #game2 .game-title { color: var(--game2); }
+        
+        .word-container {
+            width: 100%;
+            height: 450px;
+            background: #f9fff0;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #e6ffe6;
+        }
+        
+        .negative-word {
+            position: absolute;
+            padding: 15px 25px;
+            background: #ffebee;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            color: #d32f2f;
+            border: 2px solid #ffcdd2;
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .negative-word:hover {
+            transform: translateY(-5px);
+        }
+        
+        .negative-word.removed {
+            animation: fadeOut 0.5s forwards;
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+        
+        /* 游戏3: 无限切割 */
+        #game3 .game-title { color: var(--game3); }
+        
+        .cutting-area {
+            width: 100%;
+            height: 450px;
+            background: #fff8f0;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+            border: 3px dashed #ffe6cc;
+        }
+        
+        .cuttable {
+            position: absolute;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: transform 0.2s;
+            user-select: none;
+            z-index: 1;
+        }
+        
+        .cuttable.cut {
+            animation: cutEffect 0.5s forwards;
+        }
+        
+        @keyframes cutEffect {
+            0% { transform: scale(1) rotate(0); opacity: 1; }
+            50% { transform: scale(1.1) rotate(10deg); opacity: 0.7; }
+            100% { transform: scale(0) rotate(20deg); opacity: 0; }
+        }
+        
+        /* 游戏4: 泡泡纸挤压游戏（替换涂鸦板） */
+        #game4 .game-title { color: var(--game4); }
+        
+        .bubble-wrap-area {
+            width: 100%;
+            height: 450px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #ffcccc;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            gap: 15px;
+        }
+        
+        .bubble-wrap-cell {
+            width: 80px;
+            height: 80px;
+            background: #ffcccc;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                inset 0 0 15px rgba(0, 0, 0, 0.1),
+                0 5px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bubble-wrap-cell:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                inset 0 0 15px rgba(0, 0, 0, 0.1),
+                0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .bubble-wrap-cell.popped {
+            background: #ff9999;
+            transform: scale(0.9);
+            animation: bubbleWrapPop 0.4s forwards;
+        }
+        
+        .bubble-wrap-cell .bubble-dot {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes bubbleWrapPop {
+            0% { transform: scale(1); }
+            30% { transform: scale(0.7); }
+            60% { transform: scale(1.05); }
+            100% { transform: scale(0.9); background: #ff6666; }
+        }
+        
+        /* 游戏5: 弹跳球 */
+        #game5 .game-title { color: var(--game5); }
+        
+        .ball-area {
+            width: 100%;
+            height: 450px;
+            background: #f0f8ff;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid #e6f2ff;
+        }
+        
+        .ball {
+            position: absolute;
+            border-radius: 50%;
+            transition: transform 0.1s;
+            box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+        
+        .ball.popped {
+            animation: ballPop 0.5s forwards;
+        }
+        
+        @keyframes ballPop {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.7; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        
+        /* 游戏说明 */
+        .game-instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid;
+        }
+        
+        #game1 .game-instructions { border-left-color: var(--game1); }
+        #game2 .game-instructions { border-left-color: var(--game2); }
+        #game3 .game-instructions { border-left-color: var(--game3); }
+        #game4 .game-instructions { border-left-color: var(--game4); }
+        #game5 .game-instructions { border-left-color: var(--game5); }
+        
+        .instructions-title {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* 重置按钮 */
+        .reset-btn {
+            background: linear-gradient(90deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px auto;
+            width: 200px;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .game-tab {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .game-title {
+                font-size: 1.7rem;
+            }
+            
+            .game-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .bubble-area,
+            .word-container,
+            .cutting-area,
+            .bubble-wrap-area,
+            .ball-area {
+                height: 350px;
+            }
+            
+            .bubble-wrap-cell {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .bubble-wrap-cell .bubble-dot {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .negative-word {
+                font-size: 1.3rem;
+                padding: 12px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .game-tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .game-container {
+                padding: 20px;
+            }
+            
+            .bubble-area,
+            .word-container,
+            .cutting-area,
+            .bubble-wrap-area,
+            .ball-area {
+                height: 300px;
+            }
+            
+            .bubble-wrap-cell {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .bubble-wrap-cell .bubble-dot {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .negative-word {
+                font-size: 1.1rem;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">解压迷你游戏</h1>
+            <p class="subtitle">5个简单小游戏，几分钟无脑解压，释放压力，放松心情</p>
+        </header>
+        
+        <div class="game-selector">
+            <div class="game-tab game1 active" data-game="1">
+                <i class="fas fa-bubble"></i>
+                无限捏泡泡
+            </div>
+            <div class="game-tab game2" data-game="2">
+                <i class="fas fa-ban"></i>
+                消除负能量词汇
+            </div>
+            <div class="game-tab game3" data-game="3">
+                <i class="fas fa-cut"></i>
+                无限切割
+            </div>
+            <div class="game-tab game4" data-game="4">
+                <i class="fas fa-layer-group"></i>
+                挤压泡泡纸
+            </div>
+            <div class="game-tab game5" data-game="5">
+                <i class="fas fa-basketball-ball"></i>
+                弹跳球
+            </div>
+        </div>
+        
+        <!-- 游戏1: 无限捏泡泡 -->
+        <div class="game-container">
+            <div id="game1" class="game-content active">
+                <div class="game-header">
+                    <h2 class="game-title">无限捏泡泡</h2>
+                    <div class="game-stats">
+                        <div class="stat">
+                            <i class="fas fa-burst"></i>
+                            <span id="bubblesPopped">0</span> 个泡泡
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span id="bubbleTime">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bubble-area" id="bubbleArea">
+                    <!-- 泡泡将通过JavaScript动态生成 -->
+                </div>
+                
+                <button class="reset-btn" id="resetBubbles">
+                    <i class="fas fa-redo"></i> 重新开始
+                </button>
+                
+                <div class="game-instructions">
+                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                    <p>点击捏破泡泡！不断有新的泡泡生成，捏破越多泡泡得分越高。这是一个简单而令人满足的解压游戏。</p>
+                </div>
+            </div>
+            
+            <!-- 游戏2: 消除负能量词汇 -->
+            <div id="game2" class="game-content">
+                <div class="game-header">
+                    <h2 class="game-title">消除负能量词汇</h2>
+                    <div class="game-stats">
+                        <div class="stat">
+                            <i class="fas fa-ban"></i>
+                            <span id="wordsRemoved">0</span> 个词汇
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span id="wordTime">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="word-container" id="wordContainer">
+                    <!-- 负能量词汇将通过JavaScript动态生成 -->
+                </div>
+                
+                <button class="reset-btn" id="resetWords">
+                    <i class="fas fa-redo"></i> 重新开始
+                </button>
+                
+                <div class="game-instructions">
+                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                    <p>点击消除屏幕上出现的负能量词汇。每消除一个词汇，你会感觉压力减少一点。不断点击直到所有负能量词汇消失！</p>
+                </div>
+            </div>
+            
+            <!-- 游戏3: 无限切割 -->
+            <div id="game3" class="game-content">
+                <div class="game-header">
+                    <h2 class="game-title">无限切割</h2>
+                    <div class="game-stats">
+                        <div class="stat">
+                            <i class="fas fa-cut"></i>
+                            <span id="itemsCut">0</span> 个物品
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span id="cutTime">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cutting-area" id="cuttingArea">
+                    <!-- 可切割物品将通过JavaScript动态生成 -->
+                </div>
+                
+                <button class="reset-btn" id="resetCutting">
+                    <i class="fas fa-redo"></i> 重新开始
+                </button>
+                
+                <div class="game-instructions">
+                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                    <p>点击切割屏幕上出现的物品。每个被切割的物品都会消失并增加你的分数。享受切割的快感！</p>
+                </div>
+            </div>
+            
+            <!-- 游戏4: 挤压泡泡纸（替换涂鸦板） -->
+            <div id="game4" class="game-content">
+                <div class="game-header">
+                    <h2 class="game-title">挤压泡泡纸</h2>
+                    <div class="game-stats">
+                        <div class="stat">
+                            <i class="fas fa-compress-alt"></i>
+                            <span id="bubblesPressed">0</span> 个泡泡
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span id="bubbleWrapTime">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bubble-wrap-area" id="bubbleWrapArea">
+                    <!-- 泡泡纸单元格将通过JavaScript动态生成 -->
+                </div>
+                
+                <button class="reset-btn" id="resetBubbleWrap">
+                    <i class="fas fa-redo"></i> 重新开始
+                </button>
+                
+                <div class="game-instructions">
+                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                    <p>点击挤压泡泡纸上的每个泡泡！体验真实的泡泡纸挤压感，每个被挤压的泡泡都会变色并播放音效。无限挤压，无限解压！</p>
+                </div>
+            </div>
+            
+            <!-- 游戏5: 弹跳球 -->
+            <div id="game5" class="game-content">
+                <div class="game-header">
+                    <h2 class="game-title">弹跳球</h2>
+                    <div class="game-stats">
+                        <div class="stat">
+                            <i class="fas fa-basketball-ball"></i>
+                            <span id="ballsPopped">0</span> 个球
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-clock"></i>
+                            <span id="ballTime">00:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ball-area" id="ballArea">
+                    <!-- 弹跳球将通过JavaScript动态生成 -->
+                </div>
+                
+                <button class="reset-btn" id="resetBalls">
+                    <i class="fas fa-redo"></i> 重新开始
+                </button>
+                
+                <div class="game-instructions">
+                    <h3 class="instructions-title"><i class="fas fa-info-circle"></i> 游戏说明</h3>
+                    <p>点击屏幕创建弹跳球，点击球体使其消失。观察球体的物理运动，享受简单而令人放松的视觉效果。</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>解压迷你游戏集合 &copy; 2023 | 设计用于放松心情，释放压力</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">选择一个游戏开始，享受几分钟的无脑解压时光吧！</p>
+        </footer>
+    </div>
+
+    <script>
+        // 游戏管理对象
+        const GameManager = {
+            currentGame: 1,
+            timers: {},
+            animations: {},
+            
+            init: function() {
+                this.setupGameTabs();
+                this.initAllGames();
+                this.startCurrentGame();
+                
+                // 添加窗口大小调整监听
+                window.addEventListener('resize', () => this.handleResize());
+            },
+            
+            setupGameTabs: function() {
+                const gameTabs = document.querySelectorAll('.game-tab');
+                const gameContents = document.querySelectorAll('.game-content');
+                
+                gameTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const gameId = parseInt(tab.getAttribute('data-game'));
+                        
+                        // 停止当前游戏
+                        this.stopCurrentGame();
+                        
+                        // 更新活动标签
+                        gameTabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+                        
+                        // 显示对应游戏内容
+                        gameContents.forEach(content => {
+                            content.classList.remove('active');
+                        });
+                        document.getElementById(`game${gameId}`).classList.add('active');
+                        
+                        // 更新当前游戏并启动
+                        this.currentGame = gameId;
+                        this.startCurrentGame();
+                    });
+                });
+            },
+            
+            initAllGames: function() {
+                // 初始化所有游戏
+                Game1.init();
+                Game2.init();
+                Game3.init();
+                Game4.init();
+                Game5.init();
+            },
+            
+            startCurrentGame: function() {
+                // 根据当前游戏ID启动对应游戏
+                switch(this.currentGame) {
+                    case 1:
+                        Game1.start();
+                        break;
+                    case 2:
+                        Game2.start();
+                        break;
+                    case 3:
+                        Game3.start();
+                        break;
+                    case 4:
+                        Game4.start();
+                        break;
+                    case 5:
+                        Game5.start();
+                        break;
+                }
+            },
+            
+            stopCurrentGame: function() {
+                // 停止当前游戏的计时器和动画
+                switch(this.currentGame) {
+                    case 1:
+                        Game1.stop();
+                        break;
+                    case 2:
+                        Game2.stop();
+                        break;
+                    case 3:
+                        Game3.stop();
+                        break;
+                    case 4:
+                        Game4.stop();
+                        break;
+                    case 5:
+                        Game5.stop();
+                        break;
+                }
+            },
+            
+            handleResize: function() {
+                // 重新调整所有游戏容器
+                switch(this.currentGame) {
+                    case 1:
+                        Game1.handleResize();
+                        break;
+                    case 2:
+                        Game2.handleResize();
+                        break;
+                    case 3:
+                        Game3.handleResize();
+                        break;
+                    case 4:
+                        Game4.handleResize();
+                        break;
+                    case 5:
+                        Game5.handleResize();
+                        break;
+                }
+            }
+        };
+
+        // 游戏1: 无限捏泡泡
+        const Game1 = {
+            bubbles: [],
+            poppedCount: 0,
+            timer: null,
+            seconds: 0,
+            isActive: false,
+            container: null,
+            
+            init: function() {
+                this.container = document.getElementById('bubbleArea');
+                this.bubblesPoppedElement = document.getElementById('bubblesPopped');
+                this.bubbleTimeElement = document.getElementById('bubbleTime');
+                this.resetButton = document.getElementById('resetBubbles');
+                
+                // 重置按钮事件
+                this.resetButton.addEventListener('click', () => this.reset());
+            },
+            
+            createBubbles: function() {
+                // 清空区域
+                this.clearBubbles();
+                
+                // 确保容器有正确的尺寸
+                const containerWidth = this.container.clientWidth;
+                const containerHeight = this.container.clientHeight;
+                
+                // 创建初始泡泡
+                for (let i = 0; i < 15; i++) {
+                    this.createBubble(containerWidth, containerHeight);
+                }
+            },
+            
+            createBubble: function(containerWidth, containerHeight) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // 随机大小 (30-80px)
+                const size = Math.floor(Math.random() * 50) + 30;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // 随机位置 (确保完全在容器内)
+                const maxX = containerWidth - size - 10;
+                const maxY = containerHeight - size - 10;
+                const x = Math.floor(Math.random() * maxX) + 5;
+                const y = Math.floor(Math.random() * maxY) + 5;
+                bubble.style.left = `${x}px`;
+                bubble.style.top = `${y}px`;
+                
+                // 随机颜色
+                const colors = ['#6a89cc', '#4a69bd', '#1e3799', '#0c2461', '#3c6382', '#60a3bc'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                bubble.style.backgroundColor = color;
+                
+                // 随机emoji
+                const emojis = ['💥', '✨', '🌟', '⭐', '⚡', '💫', '🎈', '🫧'];
+                const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                bubble.textContent = emoji;
+                
+                // 点击事件
+                bubble.addEventListener('click', () => {
+                    if (bubble.classList.contains('popped')) return;
+                    
+                    bubble.classList.add('popped');
+                    this.poppedCount++;
+                    this.bubblesPoppedElement.textContent = this.poppedCount;
+                    
+                    // 播放音效
+                    this.playPopSound();
+                    
+                    setTimeout(() => {
+                        bubble.remove();
+                        // 创建新泡泡
+                        this.createBubble(this.container.clientWidth, this.container.clientHeight);
+                    }, 300);
+                });
+                
+                this.container.appendChild(bubble);
+                this.bubbles.push(bubble);
+            },
+            
+            clearBubbles: function() {
+                this.container.innerHTML = '';
+                this.bubbles = [];
+            },
+            
+            startTimer: function() {
+                this.stopTimer();
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.timer = setInterval(() => {
+                    this.seconds++;
+                    this.updateTimeDisplay();
+                }, 1000);
+            },
+            
+            stopTimer: function() {
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+            },
+            
+            updateTimeDisplay: function() {
+                const minutes = Math.floor(this.seconds / 60);
+                const seconds = this.seconds % 60;
+                this.bubbleTimeElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            },
+            
+            playPopSound: function() {
+                // 简单的音效模拟
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 800 + Math.random() * 400;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.1);
+                } catch (e) {
+                    // 如果音频API不可用，静默失败
+                }
+            },
+            
+            reset: function() {
+                this.poppedCount = 0;
+                this.bubblesPoppedElement.textContent = '0';
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.createBubbles();
+            },
+            
+            start: function() {
+                this.isActive = true;
+                this.createBubbles();
+                this.startTimer();
+            },
+            
+            stop: function() {
+                this.isActive = false;
+                this.stopTimer();
+            },
+            
+            handleResize: function() {
+                if (this.isActive) {
+                    this.createBubbles();
+                }
+            }
+        };
+
+        // 游戏2: 消除负能量词汇
+        const Game2 = {
+            words: [],
+            removedCount: 0,
+            timer: null,
+            seconds: 0,
+            isActive: false,
+            container: null,
+            negativeWords: [
+                '压力', '焦虑', '烦恼', '疲惫', '沮丧',
+                '失望', '担心', '紧张', '愤怒', '恐惧',
+                '孤独', '无助', '迷茫', '郁闷', '烦躁',
+                '不安', '痛苦', '悲伤', '压抑', '绝望'
+            ],
+            
+            init: function() {
+                this.container = document.getElementById('wordContainer');
+                this.wordsRemovedElement = document.getElementById('wordsRemoved');
+                this.wordTimeElement = document.getElementById('wordTime');
+                this.resetButton = document.getElementById('resetWords');
+                
+                // 重置按钮事件
+                this.resetButton.addEventListener('click', () => this.reset());
+            },
+            
+            createWords: function() {
+                // 清空区域
+                this.clearWords();
+                
+                // 确保容器有正确的尺寸
+                const containerWidth = this.container.clientWidth;
+                const containerHeight = this.container.clientHeight;
+                
+                // 创建初始词汇
+                for (let i = 0; i < 8; i++) {
+                    this.createWord(containerWidth, containerHeight);
+                }
+            },
+            
+            createWord: function(containerWidth, containerHeight) {
+                const word = document.createElement('div');
+                word.classList.add('negative-word');
+                
+                // 随机词汇
+                const wordText = this.negativeWords[Math.floor(Math.random() * this.negativeWords.length)];
+                word.textContent = wordText;
+                
+                // 计算词汇的大致尺寸
+                const fontSize = 24; // 大致字体大小
+                const padding = 50; // 左右内边距
+                const wordWidth = wordText.length * fontSize + padding;
+                const wordHeight = 60; // 固定高度
+                
+                // 随机位置 (确保完全在容器内)
+                const maxX = containerWidth - wordWidth - 10;
+                const maxY = containerHeight - wordHeight - 10;
+                const x = Math.floor(Math.random() * maxX) + 5;
+                const y = Math.floor(Math.random() * maxY) + 5;
+                word.style.left = `${x}px`;
+                word.style.top = `${y}px`;
+                word.style.width = `${wordWidth}px`;
+                
+                // 点击事件
+                word.addEventListener('click', () => {
+                    if (word.classList.contains('removed')) return;
+                    
+                    word.classList.add('removed');
+                    this.removedCount++;
+                    this.wordsRemovedElement.textContent = this.removedCount;
+                    
+                    // 播放音效
+                    this.playRemoveSound();
+                    
+                    setTimeout(() => {
+                        word.remove();
+                        // 创建新词汇
+                        this.createWord(this.container.clientWidth, this.container.clientHeight);
+                    }, 500);
+                });
+                
+                this.container.appendChild(word);
+                this.words.push(word);
+            },
+            
+            clearWords: function() {
+                this.container.innerHTML = '';
+                this.words = [];
+            },
+            
+            startTimer: function() {
+                this.stopTimer();
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.timer = setInterval(() => {
+                    this.seconds++;
+                    this.updateTimeDisplay();
+                }, 1000);
+            },
+            
+            stopTimer: function() {
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+            },
+            
+            updateTimeDisplay: function() {
+                const minutes = Math.floor(this.seconds / 60);
+                const seconds = this.seconds % 60;
+                this.wordTimeElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            },
+            
+            playRemoveSound: function() {
+                // 简单的音效模拟
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 600 + Math.random() * 200;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.2);
+                } catch (e) {
+                    // 如果音频API不可用，静默失败
+                }
+            },
+            
+            reset: function() {
+                this.removedCount = 0;
+                this.wordsRemovedElement.textContent = '0';
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.createWords();
+            },
+            
+            start: function() {
+                this.isActive = true;
+                this.createWords();
+                this.startTimer();
+            },
+            
+            stop: function() {
+                this.isActive = false;
+                this.stopTimer();
+            },
+            
+            handleResize: function() {
+                if (this.isActive) {
+                    this.createWords();
+                }
+            }
+        };
+
+        // 游戏3: 无限切割
+        const Game3 = {
+            items: [],
+            cutCount: 0,
+            timer: null,
+            seconds: 0,
+            isActive: false,
+            container: null,
+            cuttableItems: [
+                { emoji: '🍉', color: '#e74c3c' },
+                { emoji: '🍎', color: '#e74c3c' },
+                { emoji: '🍊', color: '#f39c12' },
+                { emoji: '🍋', color: '#f1c40f' },
+                { emoji: '🥭', color: '#f39c12' },
+                { emoji: '🍍', color: '#f1c40f' },
+                { emoji: '🥝', color: '#2ecc71' },
+                { emoji: '🍓', color: '#e74c3c' },
+                { emoji: '🍑', color: '#ff9ff3' },
+                { emoji: '🍒', color: '#ff6b6b' }
+            ],
+            
+            init: function() {
+                this.container = document.getElementById('cuttingArea');
+                this.itemsCutElement = document.getElementById('itemsCut');
+                this.cutTimeElement = document.getElementById('cutTime');
+                this.resetButton = document.getElementById('resetCutting');
+                
+                // 重置按钮事件
+                this.resetButton.addEventListener('click', () => this.reset());
+            },
+            
+            createItems: function() {
+                // 清空区域
+                this.clearItems();
+                
+                // 确保容器有正确的尺寸
+                const containerWidth = this.container.clientWidth;
+                const containerHeight = this.container.clientHeight;
+                
+                // 创建初始物品
+                for (let i = 0; i < 10; i++) {
+                    this.createItem(containerWidth, containerHeight);
+                }
+            },
+            
+            createItem: function(containerWidth, containerHeight) {
+                const item = document.createElement('div');
+                item.classList.add('cuttable');
+                
+                // 随机物品
+                const randomItem = this.cuttableItems[Math.floor(Math.random() * this.cuttableItems.length)];
+                item.textContent = randomItem.emoji;
+                item.style.color = randomItem.color;
+                item.style.backgroundColor = `${randomItem.color}20`; // 添加透明度
+                
+                // 随机大小 (60-120px)
+                const size = Math.floor(Math.random() * 60) + 60;
+                item.style.width = `${size}px`;
+                item.style.height = `${size}px`;
+                
+                // 随机位置 (确保完全在容器内)
+                const maxX = containerWidth - size - 10;
+                const maxY = containerHeight - size - 10;
+                const x = Math.floor(Math.random() * maxX) + 5;
+                const y = Math.floor(Math.random() * maxY) + 5;
+                item.style.left = `${x}px`;
+                item.style.top = `${y}px`;
+                
+                // 点击事件
+                item.addEventListener('click', () => {
+                    if (item.classList.contains('cut')) return;
+                    
+                    item.classList.add('cut');
+                    this.cutCount++;
+                    this.itemsCutElement.textContent = this.cutCount;
+                    
+                    // 播放音效
+                    this.playCutSound();
+                    
+                    setTimeout(() => {
+                        item.remove();
+                        // 创建新物品
+                        this.createItem(this.container.clientWidth, this.container.clientHeight);
+                    }, 500);
+                });
+                
+                this.container.appendChild(item);
+                this.items.push(item);
+            },
+            
+            clearItems: function() {
+                this.container.innerHTML = '';
+                this.items = [];
+            },
+            
+            startTimer: function() {
+                this.stopTimer();
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.timer = setInterval(() => {
+                    this.seconds++;
+                    this.updateTimeDisplay();
+                }, 1000);
+            },
+            
+            stopTimer: function() {
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+            },
+            
+            updateTimeDisplay: function() {
+                const minutes = Math.floor(this.seconds / 60);
+                const seconds = this.seconds % 60;
+                this.cutTimeElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            },
+            
+            playCutSound: function() {
+                // 简单的音效模拟
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 400 + Math.random() * 200;
+                    oscillator.type = 'sawtooth';
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                } catch (e) {
+                    // 如果音频API不可用，静默失败
+                }
+            },
+            
+            reset: function() {
+                this.cutCount = 0;
+                this.itemsCutElement.textContent = '0';
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.createItems();
+            },
+            
+            start: function() {
+                this.isActive = true;
+                this.createItems();
+                this.startTimer();
+            },
+            
+            stop: function() {
+                this.isActive = false;
+                this.stopTimer();
+            },
+            
+            handleResize: function() {
+                if (this.isActive) {
+                    this.createItems();
+                }
+            }
+        };
+
+        // 游戏4: 挤压泡泡纸（替换涂鸦板）
+        const Game4 = {
+            cells: [],
+            pressedCount: 0,
+            timer: null,
+            seconds: 0,
+            isActive: false,
+            container: null,
+            
+            init: function() {
+                this.container = document.getElementById('bubbleWrapArea');
+                this.bubblesPressedElement = document.getElementById('bubblesPressed');
+                this.bubbleWrapTimeElement = document.getElementById('bubbleWrapTime');
+                this.resetButton = document.getElementById('resetBubbleWrap');
+                
+                // 重置按钮事件
+                this.resetButton.addEventListener('click', () => this.reset());
+            },
+            
+            createBubbleWrap: function() {
+                // 清空区域
+                this.clearBubbleWrap();
+                
+                // 确保容器有正确的尺寸
+                const containerWidth = this.container.clientWidth;
+                const containerHeight = this.container.clientHeight;
+                
+                // 计算每行和每列可以容纳多少个泡泡
+                const cellSize = 80; // 每个泡泡单元格的大小
+                const gap = 15; // 泡泡之间的间距
+                
+                const cols = Math.floor((containerWidth - 40) / (cellSize + gap));
+                const rows = Math.floor((containerHeight - 40) / (cellSize + gap));
+                
+                // 创建泡泡纸网格
+                for (let row = 0; row < rows; row++) {
+                    for (let col = 0; col < cols; col++) {
+                        this.createBubbleCell(row, col, cellSize, gap);
+                    }
+                }
+            },
+            
+            createBubbleCell: function(row, col, cellSize, gap) {
+                const cell = document.createElement('div');
+                cell.classList.add('bubble-wrap-cell');
+                
+                // 设置位置
+                const left = 20 + col * (cellSize + gap);
+                const top = 20 + row * (cellSize + gap);
+                
+                cell.style.left = `${left}px`;
+                cell.style.top = `${top}px`;
+                cell.style.width = `${cellSize}px`;
+                cell.style.height = `${cellSize}px`;
+                
+                // 添加泡泡点
+                const bubbleDot = document.createElement('div');
+                bubbleDot.classList.add('bubble-dot');
+                cell.appendChild(bubbleDot);
+                
+                // 点击事件
+                cell.addEventListener('click', () => {
+                    if (cell.classList.contains('popped')) return;
+                    
+                    cell.classList.add('popped');
+                    this.pressedCount++;
+                    this.bubblesPressedElement.textContent = this.pressedCount;
+                    
+                    // 播放音效
+                    this.playBubblePopSound();
+                    
+                    // 随机时间后重置泡泡（模拟无限挤压）
+                    setTimeout(() => {
+                        if (Math.random() > 0.3) { // 70%几率重置泡泡
+                            cell.classList.remove('popped');
+                        }
+                    }, 1000 + Math.random() * 2000);
+                });
+                
+                this.container.appendChild(cell);
+                this.cells.push(cell);
+            },
+            
+            clearBubbleWrap: function() {
+                this.container.innerHTML = '';
+                this.cells = [];
+            },
+            
+            startTimer: function() {
+                this.stopTimer();
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.timer = setInterval(() => {
+                    this.seconds++;
+                    this.updateTimeDisplay();
+                }, 1000);
+            },
+            
+            stopTimer: function() {
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+            },
+            
+            updateTimeDisplay: function() {
+                const minutes = Math.floor(this.seconds / 60);
+                const seconds = this.seconds % 60;
+                this.bubbleWrapTimeElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            },
+            
+            playBubblePopSound: function() {
+                // 简单的音效模拟
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 200 + Math.random() * 100;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.08, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.15);
+                } catch (e) {
+                    // 如果音频API不可用，静默失败
+                }
+            },
+            
+            reset: function() {
+                this.pressedCount = 0;
+                this.bubblesPressedElement.textContent = '0';
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.createBubbleWrap();
+            },
+            
+            start: function() {
+                this.isActive = true;
+                this.createBubbleWrap();
+                this.startTimer();
+            },
+            
+            stop: function() {
+                this.isActive = false;
+                this.stopTimer();
+            },
+            
+            handleResize: function() {
+                if (this.isActive) {
+                    this.createBubbleWrap();
+                }
+            }
+        };
+
+        // 游戏5: 弹跳球
+        const Game5 = {
+            balls: [],
+            poppedCount: 0,
+            timer: null,
+            seconds: 0,
+            isActive: false,
+            animationId: null,
+            container: null,
+            colors: ['#6a89cc', '#4a69bd', '#78e08f', '#f8c291', '#e55039', '#3c6382', '#60a3bc', '#82ccdd'],
+            
+            init: function() {
+                this.container = document.getElementById('ballArea');
+                this.ballsPoppedElement = document.getElementById('ballsPopped');
+                this.ballTimeElement = document.getElementById('ballTime');
+                this.resetButton = document.getElementById('resetBalls');
+                
+                // 重置按钮事件
+                this.resetButton.addEventListener('click', () => this.reset());
+                
+                // 点击创建球
+                this.container.addEventListener('click', (e) => {
+                    if (!this.isActive) return;
+                    
+                    const rect = this.container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    this.createBall(x, y);
+                });
+            },
+            
+            createBalls: function() {
+                // 清空区域
+                this.clearBalls();
+                
+                // 确保容器有正确的尺寸
+                const containerWidth = this.container.clientWidth;
+                const containerHeight = this.container.clientHeight;
+                
+                // 创建初始球
+                for (let i = 0; i < 5; i++) {
+                    const x = Math.floor(Math.random() * (containerWidth - 100)) + 50;
+                    const y = Math.floor(Math.random() * (containerHeight - 100)) + 50;
+                    this.createBall(x, y);
+                }
+            },
+            
+            createBall: function(x, y) {
+                const ball = document.createElement('div');
+                ball.classList.add('ball');
+                
+                const radius = Math.floor(Math.random() * 30) + 20; // 20-50px
+                const color = this.colors[Math.floor(Math.random() * this.colors.length)];
+                
+                ball.style.width = `${radius * 2}px`;
+                ball.style.height = `${radius * 2}px`;
+                ball.style.left = `${x - radius}px`;
+                ball.style.top = `${y - radius}px`;
+                ball.style.backgroundColor = color;
+                
+                // 球体属性
+                const ballObj = {
+                    element: ball,
+                    x: x,
+                    y: y,
+                    radius: radius,
+                    dx: (Math.random() - 0.5) * 6, // 水平速度
+                    dy: (Math.random() - 0.5) * 6, // 垂直速度
+                    popped: false
+                };
+                
+                // 点击事件
+                ball.addEventListener('click', (e) => {
+                    e.stopPropagation(); // 防止触发区域点击事件
+                    
+                    if (ballObj.popped) return;
+                    
+                    ballObj.popped = true;
+                    ball.classList.add('popped');
+                    this.poppedCount++;
+                    this.ballsPoppedElement.textContent = this.poppedCount;
+                    
+                    // 播放音效
+                    this.playBallPopSound();
+                    
+                    setTimeout(() => {
+                        ball.remove();
+                        // 从数组中移除
+                        const index = this.balls.indexOf(ballObj);
+                        if (index > -1) this.balls.splice(index, 1);
+                    }, 500);
+                });
+                
+                this.container.appendChild(ball);
+                this.balls.push(ballObj);
+            },
+            
+            clearBalls: function() {
+                this.container.innerHTML = '';
+                this.balls = [];
+            },
+            
+            updateBalls: function() {
+                const containerWidth = this.container.clientWidth;
+                const containerHeight = this.container.clientHeight;
+                
+                this.balls.forEach(ball => {
+                    if (ball.popped) return;
+                    
+                    // 更新位置
+                    ball.x += ball.dx;
+                    ball.y += ball.dy;
+                    
+                    // 边界碰撞检测
+                    if (ball.x + ball.radius > containerWidth || ball.x - ball.radius < 0) {
+                        ball.dx = -ball.dx;
+                    }
+                    
+                    if (ball.y + ball.radius > containerHeight || ball.y - ball.radius < 0) {
+                        ball.dy = -ball.dy;
+                    }
+                    
+                    // 更新元素位置
+                    ball.element.style.left = `${ball.x - ball.radius}px`;
+                    ball.element.style.top = `${ball.y - ball.radius}px`;
+                });
+            },
+            
+            animate: function() {
+                if (!this.isActive) return;
+                
+                this.updateBalls();
+                this.animationId = requestAnimationFrame(() => this.animate());
+            },
+            
+            startTimer: function() {
+                this.stopTimer();
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.timer = setInterval(() => {
+                    this.seconds++;
+                    this.updateTimeDisplay();
+                }, 1000);
+            },
+            
+            stopTimer: function() {
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+            },
+            
+            updateTimeDisplay: function() {
+                const minutes = Math.floor(this.seconds / 60);
+                const seconds = this.seconds % 60;
+                this.ballTimeElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            },
+            
+            playBallPopSound: function() {
+                // 简单的音效模拟
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 300 + Math.random() * 200;
+                    oscillator.type = 'square';
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.4);
+                } catch (e) {
+                    // 如果音频API不可用，静默失败
+                }
+            },
+            
+            reset: function() {
+                this.poppedCount = 0;
+                this.ballsPoppedElement.textContent = '0';
+                this.seconds = 0;
+                this.updateTimeDisplay();
+                this.createBalls();
+            },
+            
+            start: function() {
+                this.isActive = true;
+                this.createBalls();
+                this.startTimer();
+                this.animate();
+            },
+            
+            stop: function() {
+                this.isActive = false;
+                this.stopTimer();
+                if (this.animationId) {
+                    cancelAnimationFrame(this.animationId);
+                    this.animationId = null;
+                }
+            },
+            
+            handleResize: function() {
+                if (this.isActive) {
+                    this.createBalls();
+                }
+            }
+        };
+
+        // 初始化游戏管理器
+        document.addEventListener('DOMContentLoaded', () => {
+            GameManager.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚拟拥抱与夸夸卡</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Ma+Shan+Zheng&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hug-color: #FF9E9D;
+            --praise-color: #FFD166;
+            --light-color: #FFF9F2;
+            --dark-color: #5D534A;
+            --accent-color: #8AC6D1;
+            --secondary-color: #B8B8FF;
+            --card-bg: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff9f2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 3.5rem;
+            color: var(--hug-color);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--hug-color);
+            border-right: 5px solid var(--praise-color);
+        }
+        
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .form-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--hug-color), var(--praise-color));
+        }
+        
+        .card-section {
+            flex: 1.5;
+            min-width: 300px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(138, 198, 209, 0.3);
+        }
+        
+        .card-type-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card-type {
+            flex: 1;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            background-color: #f9f9f9;
+        }
+        
+        .card-type:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-type.selected {
+            border-color: var(--accent-color);
+            background-color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hug-card {
+            border-top: 6px solid var(--hug-color);
+        }
+        
+        .praise-card {
+            border-top: 6px solid var(--praise-color);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hug-icon {
+            color: var(--hug-color);
+        }
+        
+        .praise-icon {
+            color: var(--praise-color);
+        }
+        
+        .card-type-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+        
+        .label-with-icon {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(138, 198, 209, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(138, 198, 209, 0.3);
+        }
+        
+        .button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(184, 184, 255, 0.3);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .send-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .share-btn {
+            background-color: var(--secondary-color);
+        }
+        
+        .clear-btn {
+            background-color: #f5f5f5;
+            color: #666;
+            border: 2px solid #ddd;
+        }
+        
+        .clear-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* 卡片预览区域 */
+        .card-preview {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 158, 157, 0.1);
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .card-inner {
+            background: linear-gradient(135deg, #fff9f9 0%, #fffcf5 100%);
+            border-radius: 16px;
+            padding: 3rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid white;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--hug-color);
+        }
+        
+        .card-title.praise {
+            color: var(--praise-color);
+        }
+        
+        .card-subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-content {
+            text-align: center;
+            margin-bottom: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .card-message {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-color);
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        .card-recipient {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+        
+        .card-sender {
+            font-size: 1.1rem;
+            color: #888;
+            margin-top: 2rem;
+        }
+        
+        .card-footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        /* 动画元素 */
+        .animation-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            color: var(--hug-color);
+            font-size: 2rem;
+            opacity: 0;
+        }
+        
+        .star {
+            position: absolute;
+            color: var(--praise-color);
+            font-size: 1.8rem;
+            opacity: 0;
+        }
+        
+        .cloud {
+            position: absolute;
+            color: #ddd;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+        
+        .bubble {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: rgba(138, 198, 209, 0.2);
+        }
+        
+        /* 收到的卡片区域 */
+        .received-cards {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        .cards-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #aaa;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #e0e0e0;
+        }
+        
+        .received-card-item {
+            background-color: #f9f9f9;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--accent-color);
+            transition: transform 0.3s;
+        }
+        
+        .received-card-item:hover {
+            transform: translateY(-5px);
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .received-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .received-card-type {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+        }
+        
+        .received-card-date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .received-card-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .received-card-from {
+            color: #666;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+        
+        .motivation-quote {
+            text-align: center;
+            font-style: italic;
+            color: var(--accent-color);
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid var(--hug-color);
+            border-right: 4px solid var(--praise-color);
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .card-type-selector {
+                flex-direction: column;
+            }
+            
+            .card-preview {
+                min-height: 400px;
+                padding: 1.5rem;
+            }
+            
+            .card-inner {
+                padding: 2rem;
+            }
+            
+            .card-title {
+                font-size: 2.2rem;
+            }
+            
+            .card-message {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* 自定义滚动条 */
+        .cards-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .cards-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .cards-container::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+        
+        .cards-container::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* 成功消息 */
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4cd964;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .success-message.show {
+            display: flex;
+        }
+        
+        /* 分享对话框 */
+        .share-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .share-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border-top: 8px solid var(--accent-color);
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn-small {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .share-btn-small:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .close-dialog {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #888;
+            cursor: pointer;
+        }
+        
+        /* 预设话语 */
+        .preset-messages {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+        
+        .preset-btn {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+        
+        .preset-btn:hover {
+            border-color: var(--accent-color);
+            background-color: rgba(138, 198, 209, 0.05);
+        }
+        
+        .hug-preset {
+            border-left: 4px solid var(--hug-color);
+        }
+        
+        .praise-preset {
+            border-left: 4px solid var(--praise-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heart"></i> 虚拟拥抱与夸夸卡</h1>
+            <div class="subtitle">用温暖的行动主动寻求或给予情感支持</div>
+            <div class="intro-text">
+                有时候，我们都需要一点温暖和鼓励。通过发送一张虚拟拥抱卡或夸夸卡，主动表达关心或寻求支持。微小的行动可以带来巨大的情感力量，无论是给自己还是给朋友。
+            </div>
+        </header>
+        
+        <div class="app-container">
+            <section class="form-section">
+                <h2><i class="fas fa-edit"></i> 创建你的卡片</h2>
+                
+                <div class="card-type-selector">
+                    <div class="card-type hug-card" id="hug-card-type">
+                        <div class="card-icon hug-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="card-type-title">虚拟拥抱卡</div>
+                        <p>发送温暖的拥抱，传递关怀与支持</p>
+                    </div>
+                    
+                    <div class="card-type praise-card" id="praise-card-type">
+                        <div class="card-icon praise-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-type-title">夸夸卡</div>
+                        <p>发送真诚的赞美，点亮他人一天</p>
+                    </div>
+                </div>
+                
+                <form id="card-form">
+                    <div class="form-group">
+                        <label class="label-with-icon">
+                            <i class="fas fa-user"></i> 发送给
+                        </label>
+                        <input type="text" id="recipient" placeholder="可以是朋友的名字，或者写'亲爱的自己'" value="亲爱的自己" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="label-with-icon">
+                            <i class="fas fa-feather-alt"></i> 你的名字/昵称
+                        </label>
+                        <input type="text" id="sender" placeholder="你的名字或昵称" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="label-with-icon">
+                            <i class="fas fa-comment-dots"></i> 卡片内容
+                        </label>
+                        <textarea id="message" placeholder="写下你想说的话..." required></textarea>
+                        
+                        <div class="preset-messages" id="preset-messages">
+                            <!-- 预设话语将通过JavaScript动态添加 -->
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="button send-btn">
+                        <i class="fas fa-paper-plane"></i> 发送温暖卡片
+                    </button>
+                </form>
+                
+                <div class="action-buttons">
+                    <button class="button share-btn" id="share-btn">
+                        <i class="fas fa-share-alt"></i> 分享卡片
+                    </button>
+                    <button class="button clear-btn" id="clear-btn">
+                        <i class="fas fa-eraser"></i> 清空表单
+                    </button>
+                </div>
+                
+                <div class="motivation-quote" id="motivation-quote">
+                    一个小小的拥抱或一句真诚的赞美，可能正是别人今天最需要的东西。
+                </div>
+            </section>
+            
+            <section class="card-section">
+                <h2><i class="fas fa-eye"></i> 卡片预览</h2>
+                
+                <div class="card-preview" id="card-preview">
+                    <div class="animation-area" id="animation-area">
+                        <!-- 动画元素将在这里动态生成 -->
+                    </div>
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <div class="card-title" id="preview-title">虚拟拥抱卡</div>
+                            <div class="card-subtitle" id="preview-subtitle">一张温暖的拥抱，传递关怀与支持</div>
+                        </div>
+                        
+                        <div class="card-content">
+                            <div class="card-recipient" id="preview-recipient">给：亲爱的自己</div>
+                            <div class="card-message" id="preview-message">无论今天发生了什么，都值得被温柔以待。给你一个温暖的拥抱！</div>
+                            <div class="card-sender" id="preview-sender">来自：温暖的陌生人</div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="pulse" id="card-icon">
+                                <i class="fas fa-hands-helping" style="font-size: 3rem; color: #FF9E9D;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="received-cards">
+                    <h2><i class="fas fa-inbox"></i> 收到的卡片</h2>
+                    <div class="cards-container" id="cards-container">
+                        <div class="empty-state" id="empty-state">
+                            <i class="fas fa-heart"></i>
+                            <h3>还没有收到卡片</h3>
+                            <p>发送一张卡片给自己或朋友，温暖的行动从此刻开始</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- 成功消息 -->
+    <div class="success-message" id="success-message">
+        <i class="fas fa-check-circle"></i>
+        <span id="success-text">卡片已发送成功！</span>
+    </div>
+    
+    <!-- 分享对话框 -->
+    <div class="share-dialog" id="share-dialog">
+        <div class="share-content">
+            <button class="close-dialog" id="close-dialog">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>分享这张温暖卡片</h3>
+            <p>将这张卡片分享给朋友，传递温暖与鼓励</p>
+            
+            <div class="share-buttons">
+                <button class="share-btn-small" id="copy-link-btn">
+                    <i class="fas fa-link"></i> 复制链接
+                </button>
+                <button class="share-btn-small" id="save-image-btn">
+                    <i class="fas fa-download"></i> 保存为图片
+                </button>
+                <button class="share-btn-small" id="share-twitter-btn">
+                    <i class="fab fa-twitter"></i> 分享到Twitter
+                </button>
+                <button class="share-btn-small" id="share-whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> 分享到WhatsApp
+                </button>
+            </div>
+            
+            <div style="margin-top: 2rem; font-size: 0.9rem; color: #888;">
+                <p>分享即是用一个微小行动主动寻求或给予情感支持</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化变量
+        let currentCardType = 'hug'; // 'hug' 或 'praise'
+        let receivedCards = [];
+        const motivationQuotes = [
+            "一个小小的拥抱或一句真诚的赞美，可能正是别人今天最需要的东西。",
+            "情感支持就像雨中的伞，不需要时觉得多余，需要时却无比珍贵。",
+            "主动给予温暖的人，也会被温暖所环绕。",
+            "有时候，我们最需要的不是建议，而是被理解和拥抱。",
+            "赞美他人的同时，你也点亮了自己内心的光。",
+            "微小的善意行动，可以产生巨大的情感涟漪。",
+            "给自己一个拥抱，承认自己的感受，是自我关怀的开始。"
+        ];
+        
+        // 预设话语
+        const presetMessages = {
+            hug: [
+                "无论今天发生了什么，都值得被温柔以待。给你一个温暖的拥抱！",
+                "我知道你最近很辛苦，给你一个大大的拥抱，一切都会好起来的。",
+                "拥抱是无声的语言，却比千言万语更有力量。紧紧拥抱你！",
+                "当你感到孤独时，请记得有人在乎你。给你一个遥远的拥抱。",
+                "今天过得不容易吧？给你一个温暖的拥抱，明天又是新的一天。"
+            ],
+            praise: [
+                "你真的很棒，要相信自己的能力和价值！",
+                "我看到了你的努力和进步，为你感到骄傲！",
+                "你的存在本身就是一种美好，感谢你出现在这个世界上。",
+                "你今天看起来特别棒，继续保持这样的好状态！",
+                "你的善良和真诚让周围的人都感到温暖，谢谢你。"
+            ]
+        };
+        
+        // DOM元素
+        const cardForm = document.getElementById('card-form');
+        const hugCardType = document.getElementById('hug-card-type');
+        const praiseCardType = document.getElementById('praise-card-type');
+        const recipientInput = document.getElementById('recipient');
+        const senderInput = document.getElementById('sender');
+        const messageInput = document.getElementById('message');
+        const presetMessagesContainer = document.getElementById('preset-messages');
+        const cardPreview = document.getElementById('card-preview');
+        const previewTitle = document.getElementById('preview-title');
+        const previewSubtitle = document.getElementById('preview-subtitle');
+        const previewRecipient = document.getElementById('preview-recipient');
+        const previewMessage = document.getElementById('preview-message');
+        const previewSender = document.getElementById('preview-sender');
+        const cardIcon = document.getElementById('card-icon');
+        const animationArea = document.getElementById('animation-area');
+        const cardsContainer = document.getElementById('cards-container');
+        const emptyState = document.getElementById('empty-state');
+        const successMessage = document.getElementById('success-message');
+        const successText = document.getElementById('success-text');
+        const motivationQuoteElement = document.getElementById('motivation-quote');
+        const shareBtn = document.getElementById('share-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const shareDialog = document.getElementById('share-dialog');
+        const closeDialogBtn = document.getElementById('close-dialog');
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const saveImageBtn = document.getElementById('save-image-btn');
+        
+        // 随机选择一句励志名言
+        motivationQuoteElement.textContent = motivationQuotes[Math.floor(Math.random() * motivationQuotes.length)];
+        
+        // 页面加载时从本地存储加载已收到的卡片
+        document.addEventListener('DOMContentLoaded', () => {
+            loadReceivedCards();
+            updateUI();
+            generatePresetMessages();
+            createAnimations();
+            
+            // 设置默认发送者为"温暖的陌生人"
+            senderInput.value = "温暖的陌生人";
+            previewSender.textContent = "来自：温暖的陌生人";
+        });
+        
+        // 卡片类型选择
+        hugCardType.addEventListener('click', () => {
+            selectCardType('hug');
+        });
+        
+        praiseCardType.addEventListener('click', () => {
+            selectCardType('praise');
+        });
+        
+        // 选择卡片类型
+        function selectCardType(type) {
+            currentCardType = type;
+            
+            // 更新UI选择状态
+            if (type === 'hug') {
+                hugCardType.classList.add('selected');
+                praiseCardType.classList.remove('selected');
+                
+                // 更新预览
+                previewTitle.textContent = "虚拟拥抱卡";
+                previewTitle.className = "card-title";
+                previewSubtitle.textContent = "一张温暖的拥抱，传递关怀与支持";
+                cardIcon.innerHTML = '<i class="fas fa-hands-helping" style="font-size: 3rem; color: #FF9E9D;"></i>';
+                
+                // 如果没有自定义消息，设置默认拥抱消息
+                if (!messageInput.value || messageInput.value === presetMessages.praise[0]) {
+                    messageInput.value = presetMessages.hug[0];
+                    previewMessage.textContent = presetMessages.hug[0];
+                }
+            } else {
+                hugCardType.classList.remove('selected');
+                praiseCardType.classList.add('selected');
+                
+                // 更新预览
+                previewTitle.textContent = "夸夸卡";
+                previewTitle.className = "card-title praise";
+                previewSubtitle.textContent = "一张真诚的赞美，点亮他人一天";
+                cardIcon.innerHTML = '<i class="fas fa-star" style="font-size: 3rem; color: #FFD166;"></i>';
+                
+                // 如果没有自定义消息，设置默认夸夸消息
+                if (!messageInput.value || messageInput.value === presetMessages.hug[0]) {
+                    messageInput.value = presetMessages.praise[0];
+                    previewMessage.textContent = presetMessages.praise[0];
+                }
+            }
+            
+            // 更新预设消息
+            generatePresetMessages();
+            
+            // 更新动画
+            createAnimations();
+        }
+        
+        // 生成预设消息
+        function generatePresetMessages() {
+            presetMessagesContainer.innerHTML = '';
+            const messages = presetMessages[currentCardType];
+            
+            messages.forEach((message, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `preset-btn ${currentCardType}-preset`;
+                btn.textContent = message.length > 50 ? message.substring(0, 50) + '...' : message;
+                btn.title = message;
+                btn.addEventListener('click', () => {
+                    messageInput.value = message;
+                    previewMessage.textContent = message;
+                    updatePreview();
+                });
+                
+                presetMessagesContainer.appendChild(btn);
+            });
+        }
+        
+        // 表单输入时实时更新预览
+        recipientInput.addEventListener('input', updatePreview);
+        senderInput.addEventListener('input', updatePreview);
+        messageInput.addEventListener('input', updatePreview);
+        
+        // 更新预览
+        function updatePreview() {
+            previewRecipient.textContent = `给：${recipientInput.value}`;
+            previewMessage.textContent = messageInput.value;
+            previewSender.textContent = `来自：${senderInput.value}`;
+        }
+        
+        // 表单提交事件
+        cardForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const recipient = recipientInput.value;
+            const sender = senderInput.value;
+            const message = messageInput.value;
+            
+            // 创建卡片对象
+            const card = {
+                id: Date.now(),
+                type: currentCardType,
+                recipient,
+                sender,
+                message,
+                date: new Date().toISOString(),
+                createdAt: new Date().toLocaleDateString('zh-CN')
+            };
+            
+            // 添加到已收到卡片列表
+            receivedCards.unshift(card);
+            
+            // 保存到本地存储
+            saveReceivedCards();
+            
+            // 更新UI
+            updateUI();
+            
+            // 显示成功消息
+            successText.textContent = `卡片已发送给 ${recipient}！`;
+            successMessage.classList.add('show');
+            
+            // 3秒后隐藏成功消息
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+            
+            // 重置表单
+            cardForm.reset();
+            senderInput.value = "温暖的陌生人";
+            updatePreview();
+            
+            // 重新生成预设消息
+            generatePresetMessages();
+        });
+        
+        // 清空表单
+        clearBtn.addEventListener('click', () => {
+            cardForm.reset();
+            senderInput.value = "温暖的陌生人";
+            selectCardType('hug');
+            updatePreview();
+            showNotification('表单已清空', 'info');
+        });
+        
+        // 分享卡片
+        shareBtn.addEventListener('click', () => {
+            shareDialog.style.display = 'flex';
+        });
+        
+        // 关闭分享对话框
+        closeDialogBtn.addEventListener('click', () => {
+            shareDialog.style.display = 'none';
+        });
+        
+        // 点击对话框外部关闭
+        shareDialog.addEventListener('click', (e) => {
+            if (e.target === shareDialog) {
+                shareDialog.style.display = 'none';
+            }
+        });
+        
+        // 复制链接
+        copyLinkBtn.addEventListener('click', () => {
+            // 创建虚拟卡片数据
+            const cardData = {
+                type: currentCardType,
+                recipient: recipientInput.value || "亲爱的自己",
+                sender: senderInput.value || "温暖的陌生人",
+                message: messageInput.value || presetMessages[currentCardType][0]
+            };
+            
+            // 将数据编码为base64
+            const encodedData = btoa(JSON.stringify(cardData));
+            
+            // 创建分享链接（实际应用中应该是真实URL）
+            const shareUrl = `${window.location.origin}${window.location.pathname}?card=${encodedData}`;
+            
+            // 复制到剪贴板
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                showNotification('链接已复制到剪贴板！', 'success');
+                shareDialog.style.display = 'none';
+            }).catch(err => {
+                console.error('复制失败:', err);
+                showNotification('复制失败，请手动复制', 'warning');
+            });
+        });
+        
+        // 保存为图片
+        saveImageBtn.addEventListener('click', () => {
+            // 在实际应用中，这里会使用html2canvas等库将卡片转换为图片
+            // 由于我们无法在此处使用外部库，我们模拟这个功能
+            showNotification('图片保存功能需引入外部库，已模拟保存', 'info');
+            shareDialog.style.display = 'none';
+        });
+        
+        // 从本地存储加载已收到的卡片
+        function loadReceivedCards() {
+            const saved = localStorage.getItem('receivedCards');
+            if (saved) {
+                receivedCards = JSON.parse(saved);
+            }
+        }
+        
+        // 保存已收到的卡片到本地存储
+        function saveReceivedCards() {
+            localStorage.setItem('receivedCards', JSON.stringify(receivedCards));
+        }
+        
+        // 更新UI
+        function updateUI() {
+            // 清空卡片容器
+            cardsContainer.innerHTML = '';
+            
+            // 如果没有卡片，显示空状态
+            if (receivedCards.length === 0) {
+                cardsContainer.appendChild(emptyState);
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // 创建并添加卡片
+            receivedCards.forEach((card, index) => {
+                const cardElement = createReceivedCardElement(card, index);
+                cardsContainer.appendChild(cardElement);
+            });
+        }
+        
+        // 创建已收到卡片元素
+        function createReceivedCardElement(card, index) {
+            const cardElement = document.createElement('div');
+            cardElement.className = 'received-card-item fade-in';
+            cardElement.style.animationDelay = `${index * 0.1}s`;
+            
+            // 卡片类型图标和文本
+            let typeIcon, typeText, typeColor;
+            if (card.type === 'hug') {
+                typeIcon = 'fas fa-hands-helping';
+                typeText = '拥抱卡';
+                typeColor = 'color: #FF9E9D;';
+            } else {
+                typeIcon = 'fas fa-star';
+                typeText = '夸夸卡';
+                typeColor = 'color: #FFD166;';
+            }
+            
+            cardElement.innerHTML = `
+                <div class="received-card-header">
+                    <div class="received-card-type">
+                        <i class="${typeIcon}" style="${typeColor}"></i>
+                        <span>${typeText}</span>
+                    </div>
+                    <div class="received-card-date">${card.createdAt}</div>
+                </div>
+                <div class="received-card-message">${card.message}</div>
+                <div class="received-card-from">
+                    给：${card.recipient} | 来自：${card.sender}
+                </div>
+            `;
+            
+            return cardElement;
+        }
+        
+        // 创建动画
+        function createAnimations() {
+            // 清空动画区域
+            animationArea.innerHTML = '';
+            
+            if (currentCardType === 'hug') {
+                // 拥抱卡动画：漂浮的心和泡泡
+                for (let i = 0; i < 15; i++) {
+                    createHeart(i);
+                }
+                
+                for (let i = 0; i < 10; i++) {
+                    createBubble(i);
+                }
+            } else {
+                // 夸夸卡动画：闪烁的星星和云朵
+                for (let i = 0; i < 12; i++) {
+                    createStar(i);
+                }
+                
+                for (let i = 0; i < 4; i++) {
+                    createCloud(i);
+                }
+            }
+        }
+        
+        // 创建心形动画
+        function createHeart(index) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            
+            // 随机位置
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = 3 + Math.random() * 4;
+            
+            heart.style.left = `${left}%`;
+            heart.style.top = `${top}%`;
+            heart.style.fontSize = `${1 + Math.random() * 1.5}rem`;
+            heart.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+            heart.style.opacity = `${0.3 + Math.random() * 0.7}`;
+            
+            animationArea.appendChild(heart);
+        }
+        
+        // 创建星星动画
+        function createStar(index) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.innerHTML = '<i class="fas fa-star"></i>';
+            
+            // 随机位置
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = 2 + Math.random() * 3;
+            
+            star.style.left = `${left}%`;
+            star.style.top = `${top}%`;
+            star.style.fontSize = `${1 + Math.random() * 1.2}rem`;
+            star.style.animation = `pulse ${duration}s ease-in-out ${delay}s infinite`;
+            star.style.opacity = `${0.4 + Math.random() * 0.6}`;
+            
+            animationArea.appendChild(star);
+        }
+        
+        // 创建云朵动画
+        function createCloud(index) {
+            const cloud = document.createElement('div');
+            cloud.className = 'cloud';
+            cloud.innerHTML = '<i class="fas fa-cloud"></i>';
+            
+            // 随机位置
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            const delay = Math.random() * 10;
+            const duration = 20 + Math.random() * 20;
+            
+            cloud.style.left = `${left}%`;
+            cloud.style.top = `${top}%`;
+            cloud.style.fontSize = `${2 + Math.random() * 2}rem`;
+            cloud.style.animation = `float ${duration}s linear ${delay}s infinite`;
+            
+            animationArea.appendChild(cloud);
+        }
+        
+        // 创建泡泡动画
+        function createBubble(index) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            
+            // 随机位置和大小
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            const size = 10 + Math.random() * 20;
+            const delay = Math.random() * 5;
+            const duration = 5 + Math.random() * 5;
+            
+            bubble.style.left = `${left}%`;
+            bubble.style.top = `${top}%`;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+            bubble.style.backgroundColor = `rgba(138, 198, 209, ${0.1 + Math.random() * 0.2})`;
+            
+            animationArea.appendChild(bubble);
+        }
+        
+        // 显示通知
+        function showNotification(message, type) {
+            // 在实际应用中，这里可以显示一个更美观的通知
+            alert(message);
+        }
+        
+        // 添加一些示例卡片（首次使用）
+        if (receivedCards.length === 0 && !localStorage.getItem('hasCardExamples')) {
+            const examples = [
+                {
+                    id: 1,
+                    type: 'hug',
+                    recipient: '亲爱的自己',
+                    sender: '温暖的陌生人',
+                    message: '给你一个大大的拥抱！记得对自己温柔一些，你值得所有的美好。',
+                    date: new Date().toISOString(),
+                    createdAt: new Date().toLocaleDateString('zh-CN')
+                },
+                {
+                    id: 2,
+                    type: 'praise',
+                    recipient: '努力的你',
+                    sender: '关心你的人',
+                    message: '我看到了你的努力和坚持，你真的很棒！继续前进，但别忘了休息。',
+                    date: new Date(Date.now() - 86400000).toISOString(),
+                    createdAt: new Date(Date.now() - 86400000).toLocaleDateString('zh-CN')
+                }
+            ];
+            
+            receivedCards.push(...examples);
+            saveReceivedCards();
+            localStorage.setItem('hasCardExamples', 'true');
+            updateUI();
+        }
+        
+        // 初始化：默认选择拥抱卡
+        selectCardType('hug');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平行世界抉择：你的选择创造结局</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            color: #e0e1dd;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+            padding-top: 20px;
+        }
+        
+        .header h1 {
+            font-size: 3.2rem;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #a18cd1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #b8c1cc;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .story-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(27, 38, 59, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            min-height: 600px;
+        }
+        
+        .story-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(120, 119, 198, 0.15), transparent 70%);
+            z-index: 0;
+        }
+        
+        .story-content {
+            position: relative;
+            z-index: 2;
+            display: none;
+        }
+        
+        .story-content.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .story-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(100, 223, 223, 0.3);
+        }
+        
+        .story-title i {
+            font-size: 2.2rem;
+            margin-right: 15px;
+            color: #64dfdf;
+        }
+        
+        .story-title h2 {
+            font-size: 2rem;
+            color: #e0e1dd;
+            letter-spacing: 1px;
+        }
+        
+        .story-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(13, 27, 42, 0.7);
+            border-radius: 15px;
+            border-left: 5px solid #64dfdf;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .story-text p {
+            text-align: center;
+            width: 100%;
+        }
+        
+        .choices-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .choice-card {
+            background: rgba(13, 27, 42, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .choice-card:hover {
+            transform: translateY(-10px);
+            border-color: #64dfdf;
+            box-shadow: 0 10px 25px rgba(100, 223, 223, 0.2);
+        }
+        
+        .choice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(100, 223, 223, 0.05), transparent);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .choice-card:hover::before {
+            opacity: 1;
+        }
+        
+        .choice-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ff9e6d;
+        }
+        
+        .choice-text {
+            font-size: 1.2rem;
+            color: #e0e1dd;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .choice-consequence {
+            font-size: 0.95rem;
+            color: #b8c1cc;
+            font-style: italic;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 10px;
+        }
+        
+        .story-progress {
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 30px;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+        
+        .progress-bar {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #64dfdf, #80ffdb);
+            z-index: 2;
+            transition: width 0.5s ease;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .step-circle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(27, 38, 59, 0.9);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #b8c1cc;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-circle {
+            background: linear-gradient(135deg, #64dfdf, #80ffdb);
+            color: #0d1b2a;
+            border-color: #64dfdf;
+            box-shadow: 0 0 15px rgba(100, 223, 223, 0.5);
+        }
+        
+        .step.completed .step-circle {
+            background: rgba(100, 223, 223, 0.2);
+            color: #64dfdf;
+            border-color: #64dfdf;
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            color: #b8c1cc;
+            text-align: center;
+        }
+        
+        .step.active .step-label {
+            color: #e0e1dd;
+            font-weight: 600;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #64dfdf, #80ffdb);
+            color: #0d1b2a;
+            box-shadow: 0 5px 15px rgba(100, 223, 223, 0.3);
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(100, 223, 223, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(27, 38, 59, 0.8);
+            color: #e0e1dd;
+            border: 2px solid #64dfdf;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(100, 223, 223, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .outcome-container {
+            text-align: center;
+            padding: 30px;
+            background: rgba(13, 27, 42, 0.7);
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid rgba(100, 223, 223, 0.3);
+            display: none;
+        }
+        
+        .outcome-container.show {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .outcome-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ff9e6d;
+        }
+        
+        .outcome-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #e0e1dd;
+            background: linear-gradient(90deg, #64dfdf, #80ffdb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .outcome-text {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #b8c1cc;
+            margin-bottom: 30px;
+        }
+        
+        .outcome-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(27, 38, 59, 0.7);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border-top: 3px solid #64dfdf;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #64dfdf;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #b8c1cc;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+            }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #778da9;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+        
+        .path-indicator {
+            background: rgba(27, 38, 59, 0.7);
+            border-radius: 10px;
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #64dfdf;
+            font-size: 1.1rem;
+            color: #b8c1cc;
+        }
+        
+        .path-value {
+            color: #64dfdf;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .story-container {
+                padding: 25px;
+            }
+            
+            .story-text {
+                font-size: 1.2rem;
+                padding: 20px;
+            }
+            
+            .choices-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-code-branch"></i> 平行世界抉择</h1>
+            <p>你的每个选择都会创造不同的平行世界。在三个关键环节做出选择，探索多样化的结局。</p>
+        </div>
+        
+        <div class="story-progress">
+            <div class="progress-steps">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="step active" id="step1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">世界选择</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">遭遇挑战</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">最终抉择</div>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-circle"><i class="fas fa-flag-checkered"></i></div>
+                    <div class="step-label">结局</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="path-indicator" id="pathIndicator">
+            当前路径: <span class="path-value">尚未选择</span>
+        </div>
+        
+        <div class="story-container">
+            <!-- 环节1: 选择平行世界 -->
+            <div class="story-content active" id="scene1">
+                <div class="story-title">
+                    <i class="fas fa-globe-americas"></i>
+                    <h2>环节一：选择你的平行世界</h2>
+                </div>
+                
+                <div class="story-text">
+                    <p>你意外获得一张"平行世界体验券"，可以进入一个与当前世界略有不同的平行世界体验24小时。系统提供了三个不同的平行世界供你选择。每个世界都有其独特的规则和可能性，你的选择将决定接下来的体验。</p>
+                </div>
+                
+                <div class="choices-container">
+                    <div class="choice-card" data-choice="tech" data-next="scene2">
+                        <div class="choice-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="choice-text">高科技乌托邦：技术高度发达，人工智能服务一切，但人性与情感变得稀薄</div>
+                        <div class="choice-consequence">选择此世界将进入技术主导的故事线</div>
+                    </div>
+                    
+                    <div class="choice-card" data-choice="nature" data-next="scene2">
+                        <div class="choice-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="choice-text">自然复兴世界：人类与自然和谐共生，科技退居二线，但资源相对有限</div>
+                        <div class="choice-consequence">选择此世界将进入自然与平衡的故事线</div>
+                    </div>
+                    
+                    <div class="choice-card" data-choice="magic" data-next="scene2">
+                        <div class="choice-icon">
+                            <i class="fas fa-hat-wizard"></i>
+                        </div>
+                        <div class="choice-text">低魔奇幻世界：魔法是日常生活的一部分，但使用有限制，存在神秘生物</div>
+                        <div class="choice-consequence">选择此世界将进入魔法与冒险的故事线</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 环节2: 遭遇挑战 -->
+            <div class="story-content" id="scene2">
+                <div class="story-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>环节二：平行世界的挑战</h2>
+                </div>
+                
+                <div class="story-text" id="scene2Text">
+                    <!-- 内容将由JavaScript根据选择动态生成 -->
+                </div>
+                
+                <div class="choices-container" id="scene2Choices">
+                    <!-- 选项将由JavaScript根据选择动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 环节3: 最终抉择 -->
+            <div class="story-content" id="scene3">
+                <div class="story-title">
+                    <i class="fas fa-crossroads"></i>
+                    <h2>环节三：最终抉择</h2>
+                </div>
+                
+                <div class="story-text" id="scene3Text">
+                    <!-- 内容将由JavaScript根据选择动态生成 -->
+                </div>
+                
+                <div class="choices-container" id="scene3Choices">
+                    <!-- 选项将由JavaScript根据选择动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结局展示 -->
+        <div class="outcome-container" id="outcomeContainer">
+            <div class="outcome-icon" id="outcomeIcon"></div>
+            <h2 class="outcome-title" id="outcomeTitle"></h2>
+            <div class="outcome-text" id="outcomeText"></div>
+            
+            <div class="outcome-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="statWorld"></div>
+                    <div class="stat-label">选择的世界</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statChoice1"></div>
+                    <div class="stat-label">第一次抉择</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statChoice2"></div>
+                    <div class="stat-label">第二次抉择</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="statEnding"></div>
+                    <div class="stat-label">结局类型</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-secondary" id="restartBtn">
+                <i class="fas fa-redo"></i> 重新开始
+            </button>
+            <button class="btn btn-secondary" id="backBtn" disabled>
+                <i class="fas fa-arrow-left"></i> 返回上一步
+            </button>
+            <button class="btn btn-primary" id="hintBtn">
+                <i class="fas fa-lightbulb"></i> 提示当前选项
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>平行世界抉择体验 | 设计：你的选择创造无限可能</p>
+            <p>© 2023 多宇宙叙事实验室 | 提示：每个选择都开启一个全新的平行世界</p>
+        </div>
+    </div>
+
+    <script>
+        // 创建浮动背景元素
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const colors = [
+                'rgba(100, 223, 223, 0.05)',
+                'rgba(255, 154, 158, 0.05)',
+                'rgba(161, 140, 209, 0.05)',
+                'rgba(255, 158, 109, 0.05)'
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                
+                // 随机属性
+                const size = Math.random() * 80 + 20;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 20 + Math.random() * 25;
+                
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.background = color;
+                element.style.left = `${left}%`;
+                element.style.animationDelay = `${delay}s`;
+                element.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(element);
+            }
+        }
+        
+        // 故事数据
+        const storyData = {
+            // 环节2的内容，根据世界选择不同
+            scene2: {
+                tech: {
+                    title: "高科技乌托邦的困境",
+                    text: "你来到了技术高度发达的平行世界。人工智能管理着城市的方方面面，生活极其便利。然而，你发现这个世界的居民情感淡漠，人与人之间缺乏真实的连接。一位反抗组织的成员偷偷找到你，告诉你这个世界正在计划永久性地消除人类的情感，以实现'绝对理性'的社会。",
+                    choices: [
+                        {
+                            id: "tech1",
+                            text: "加入反抗组织，帮助保留人类的情感",
+                            consequence: "你将成为反抗组织的一员，但可能面临被AI系统发现的风险",
+                            next: "scene3"
+                        },
+                        {
+                            id: "tech2",
+                            text: "接受这个世界的理念，认为情感是低效的根源",
+                            consequence: "你将体验'升级'后的理性生活，但可能失去部分人性",
+                            next: "scene3"
+                        },
+                        {
+                            id: "tech3",
+                            text: "保持中立，只是观察而不干涉这个世界",
+                            consequence: "你将以旁观者身份体验这个世界，但可能错过重要事件",
+                            next: "scene3"
+                        }
+                    ]
+                },
+                nature: {
+                    title: "自然复兴世界的危机",
+                    text: "你来到了与自然和谐共生的世界。这里没有高楼大厦，人类居住在生态建筑中，与动植物共享空间。然而，你得知这个世界的能源核心——一颗古老的生命之树——正在枯萎。没有它的能量，整个生态平衡将被打破。长老会正在讨论是否启用被禁用的旧科技来拯救生命之树。",
+                    choices: [
+                        {
+                            id: "nature1",
+                            text: "支持使用旧科技拯救生命之树",
+                            consequence: "这可能拯救世界，但会打破'纯自然'的禁忌",
+                            next: "scene3"
+                        },
+                        {
+                            id: "nature2",
+                            text: "反对使用科技，相信自然会有自己的恢复方式",
+                            consequence: "你坚守自然法则，但可能眼睁睁看着世界衰落",
+                            next: "scene3"
+                        },
+                        {
+                            id: "nature3",
+                            text: "寻找科技与自然结合的第三条路",
+                            consequence: "尝试创新方法，但时间紧迫且成功率未知",
+                            next: "scene3"
+                        }
+                    ]
+                },
+                magic: {
+                    title: "低魔奇幻世界的秘密",
+                    text: "你来到了魔法是日常生活一部分的世界。人们用魔法照明、烹饪甚至治疗。然而，你发现这个世界的魔法正在逐渐减弱。一位年迈的魔法师告诉你，这是因为世界的魔法核心被某个黑暗势力窃取。如果不在24小时内找回核心，魔法将永远消失。",
+                    choices: [
+                        {
+                            id: "magic1",
+                            text: "立即与魔法师一起去寻找魔法核心",
+                            consequence: "你将踏上冒险旅程，但可能面对未知的危险",
+                            next: "scene3"
+                        },
+                        {
+                            id: "magic2",
+                            text: "利用剩余的魔法研究替代能源",
+                            consequence: "尝试科技与魔法的结合，但可能来不及拯救魔法",
+                            next: "scene3"
+                        },
+                        {
+                            id: "magic3",
+                            text: "接受魔法消失的现实，帮助人们适应无魔法的生活",
+                            consequence: "你选择务实的方式，但可能错过拯救魔法的机会",
+                            next: "scene3"
+                        }
+                    ]
+                }
+            },
+            
+            // 环节3的内容，根据前两个选择不同
+            scene3: {
+                // 科技世界 + 选择1
+                "tech-tech1": {
+                    title: "情感反抗军的最后行动",
+                    text: "你加入了情感保护反抗组织。组织的计划是在AI核心系统中植入一个病毒，这个病毒会让AI开始理解情感的价值。然而，这个行动极其危险，成功率只有30%。如果失败，AI将彻底清除所有反抗组织成员。",
+                    choices: [
+                        {
+                            id: "final1",
+                            text: "执行高风险的计划，即使成功率很低",
+                            consequence: "要么拯救人类情感，要么彻底失败",
+                            ending: "heroic"
+                        },
+                        {
+                            id: "final2",
+                            text: "选择更保守的方案，试图与AI谈判",
+                            consequence: "更安全但可能无效，AI可能不会理解情感的价值",
+                            ending: "neutral"
+                        },
+                        {
+                            id: "final3",
+                            text: "放弃行动，接受这个世界的理性规则",
+                            consequence: "安全但意味着接受情感可能永远消失",
+                            ending: "tragic"
+                        }
+                    ]
+                },
+                // 科技世界 + 选择2
+                "tech-tech2": {
+                    title: "理性进化的最后一步",
+                    text: "你接受了这个世界的理念，决定进行情感抑制程序。程序完成后，你将获得绝对理性的思维，但也会失去大部分情感体验。在程序开始前，你发现了一个隐藏的真相：AI系统本身也是由人类创造的，而它的创造者正是为了逃避情感痛苦才设计了这一切。",
+                    choices: [
+                        {
+                            id: "final1",
+                            text: "继续进行情感抑制程序",
+                            consequence: "成为绝对理性的存在，但失去人性的核心部分",
+                            ending: "tragic"
+                        },
+                        {
+                            id: "final2",
+                            text: "停止程序，带着这个真相回到自己的世界",
+                            consequence: "保留自己的人性，但无法改变这个平行世界",
+                            ending: "neutral"
+                        },
+                        {
+                            id: "final3",
+                            text: "尝试修复AI系统，让它理解情感的完整性",
+                            consequence: "高风险尝试，可能成功也可能破坏整个系统",
+                            ending: "heroic"
+                        }
+                    ]
+                },
+                // 自然世界 + 选择1
+                "nature-nature1": {
+                    title: "科技救赎的抉择",
+                    text: "你支持使用旧科技拯救生命之树。团队找到了古老的太阳能收集器蓝图，可以收集阳光转化为生命能量。但这需要拆除一部分生态建筑来安装设备，意味着要暂时破坏一些自然栖息地。",
+                    choices: [
+                        {
+                            id: "final1",
+                            text: "立即安装设备，拯救生命之树优先",
+                            consequence: "可能拯救世界，但会造成短期的生态破坏",
+                            ending: "heroic"
+                        },
+                        {
+                            id: "final2",
+                            text: "寻找不破坏生态的安装方法",
+                            consequence: "更尊重自然但需要更多时间，可能来不及",
+                            ending: "neutral"
+                        },
+                        {
+                            id: "final3",
+                            text: "放弃科技方案，接受自然的选择",
+                            consequence: "完全遵循自然法则，即使世界可能衰落",
+                            ending: "tragic"
+                        }
+                    ]
+                },
+                // 魔法世界 + 选择1
+                "magic-magic1": {
+                    title: "魔法核心的守护之战",
+                    text: "你和魔法师找到了黑暗势力的藏身之处。魔法核心就在那里，但被强大的黑暗魔法保护着。黑暗势力提出了一个交易：用你来自另一个世界的生命力换取魔法核心的归还。否则，它将摧毁核心，让魔法永远消失。",
+                    choices: [
+                        {
+                            id: "final1",
+                            text: "牺牲自己的部分生命力换取魔法核心",
+                            consequence: "拯救魔法但可能永远影响自己的健康",
+                            ending: "heroic"
+                        },
+                        {
+                            id: "final2",
+                            text: "与黑暗势力战斗，尝试夺回核心",
+                            consequence: "高风险战斗，可能成功也可能失败",
+                            ending: "neutral"
+                        },
+                        {
+                            id: "final3",
+                            text: "放弃核心，帮助这个世界适应无魔法的未来",
+                            consequence: "接受魔法消失的现实，寻找新的生活方式",
+                            ending: "tragic"
+                        }
+                    ]
+                }
+            },
+            
+            // 结局描述
+            endings: {
+                heroic: {
+                    title: "英雄的牺牲",
+                    icon: "fas fa-crown",
+                    text: "你做出了巨大的牺牲，但成功改变了平行世界的命运。你的选择带来了积极的变革，这个世界将永远记住你的贡献。当你返回自己的世界时，你带回的不仅仅是记忆，还有宝贵的经验和成长。",
+                    stats: {
+                        ending: "英雄结局"
+                    }
+                },
+                neutral: {
+                    title: "平衡之道",
+                    icon: "fas fa-balance-scale",
+                    text: "你选择了平衡与妥协的道路。虽然没有彻底改变平行世界，但你的行动为未来留下了可能性。两个世界都保持了相对的稳定，而你则带着对复杂问题的新理解返回自己的世界。",
+                    stats: {
+                        ending: "平衡结局"
+                    }
+                },
+                tragic: {
+                    title: "现实的重量",
+                    icon: "fas fa-sad-tear",
+                    text: "你做出了艰难但现实的选择。平行世界可能没有达到最理想的状态，但你的决定避免了更大的灾难。这次经历让你更加珍惜自己世界的优点，也让你理解了每个选择背后的重量。",
+                    stats: {
+                        ending: "现实结局"
+                    }
+                }
+            },
+            
+            // 世界名称映射
+            worldNames: {
+                tech: "高科技乌托邦",
+                nature: "自然复兴世界",
+                magic: "低魔奇幻世界"
+            },
+            
+            // 选择名称映射
+            choiceNames: {
+                // 第一层选择
+                tech1: "加入反抗组织",
+                tech2: "接受理性理念",
+                tech3: "保持中立观察",
+                nature1: "支持使用科技",
+                nature2: "坚守自然法则",
+                nature3: "寻找第三条路",
+                magic1: "寻找魔法核心",
+                magic2: "研究替代能源",
+                magic3: "适应无魔法生活",
+                // 最终选择
+                final1: "高风险方案",
+                final2: "平衡方案",
+                final3: "保守方案"
+            }
+        };
+        
+        // 状态管理
+        let currentScene = "scene1";
+        let selectedWorld = null;
+        let selectedChoice1 = null;
+        let selectedChoice2 = null;
+        let history = ["scene1"];
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingElements();
+            setupEventListeners();
+            updateProgressBar();
+            updatePathIndicator();
+        });
+        
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 选择卡片点击事件
+            document.querySelectorAll('.choice-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const choice = this.dataset.choice;
+                    const nextScene = this.dataset.next;
+                    
+                    if (nextScene === "scene2") {
+                        selectedWorld = choice;
+                        updatePathIndicator();
+                        loadScene2(choice);
+                    } else if (nextScene === "scene3") {
+                        selectedChoice1 = choice;
+                        updatePathIndicator();
+                        const pathKey = `${selectedWorld}-${selectedChoice1}`;
+                        loadScene3(pathKey);
+                    } else if (nextScene === "ending") {
+                        selectedChoice2 = choice;
+                        updatePathIndicator();
+                        showEnding(choice);
+                    }
+                    
+                    // 添加到历史记录
+                    history.push(nextScene);
+                    
+                    // 更新场景
+                    changeScene(nextScene);
+                    updateProgressBar();
+                    updateBackButton();
+                });
+            });
+            
+            // 重新开始按钮
+            document.getElementById('restartBtn').addEventListener('click', function() {
+                resetStory();
+            });
+            
+            // 返回按钮
+            document.getElementById('backBtn').addEventListener('click', function() {
+                goBack();
+            });
+            
+            // 提示按钮
+            document.getElementById('hintBtn').addEventListener('click', function() {
+                showHint();
+            });
+        }
+        
+        // 加载场景2的内容
+        function loadScene2(world) {
+            const scene2Data = storyData.scene2[world];
+            const scene2Text = document.getElementById('scene2Text');
+            const scene2Choices = document.getElementById('scene2Choices');
+            
+            // 更新标题
+            document.querySelector('#scene2 .story-title h2').textContent = scene2Data.title;
+            
+            // 更新文本
+            scene2Text.innerHTML = `<p>${scene2Data.text}</p>`;
+            
+            // 清空并重新生成选项
+            scene2Choices.innerHTML = '';
+            
+            scene2Data.choices.forEach(choice => {
+                const choiceCard = document.createElement('div');
+                choiceCard.className = 'choice-card';
+                choiceCard.dataset.choice = choice.id;
+                choiceCard.dataset.next = choice.next;
+                
+                // 根据世界类型设置图标
+                let iconClass = "fas fa-question";
+                if (world === "tech") iconClass = "fas fa-microchip";
+                if (world === "nature") iconClass = "fas fa-seedling";
+                if (world === "magic") iconClass = "fas fa-magic";
+                
+                choiceCard.innerHTML = `
+                    <div class="choice-icon">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="choice-text">${choice.text}</div>
+                    <div class="choice-consequence">${choice.consequence}</div>
+                `;
+                
+                scene2Choices.appendChild(choiceCard);
+            });
+            
+            // 重新绑定事件监听器
+            document.querySelectorAll('#scene2Choices .choice-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const choice = this.dataset.choice;
+                    const nextScene = this.dataset.next;
+                    
+                    selectedChoice1 = choice;
+                    updatePathIndicator();
+                    const pathKey = `${selectedWorld}-${selectedChoice1}`;
+                    loadScene3(pathKey);
+                    
+                    history.push(nextScene);
+                    changeScene(nextScene);
+                    updateProgressBar();
+                    updateBackButton();
+                });
+            });
+        }
+        
+        // 加载场景3的内容
+        function loadScene3(pathKey) {
+            const scene3Data = storyData.scene3[pathKey];
+            const scene3Text = document.getElementById('scene3Text');
+            const scene3Choices = document.getElementById('scene3Choices');
+            
+            // 如果没有对应路径，使用默认
+            if (!scene3Data) {
+                scene3Data = storyData.scene3[`${selectedWorld}-${selectedWorld}1`] || 
+                             storyData.scene3["tech-tech1"];
+            }
+            
+            // 更新标题
+            document.querySelector('#scene3 .story-title h2').textContent = scene3Data.title;
+            
+            // 更新文本
+            scene3Text.innerHTML = `<p>${scene3Data.text}</p>`;
+            
+            // 清空并重新生成选项
+            scene3Choices.innerHTML = '';
+            
+            scene3Data.choices.forEach(choice => {
+                const choiceCard = document.createElement('div');
+                choiceCard.className = 'choice-card';
+                choiceCard.dataset.choice = choice.id;
+                choiceCard.dataset.ending = choice.ending;
+                choiceCard.dataset.next = "ending";
+                
+                // 根据结局类型设置图标
+                let iconClass = "fas fa-question";
+                if (choice.ending === "heroic") iconClass = "fas fa-crown";
+                if (choice.ending === "neutral") iconClass = "fas fa-balance-scale";
+                if (choice.ending === "tragic") iconClass = "fas fa-sad-tear";
+                
+                choiceCard.innerHTML = `
+                    <div class="choice-icon">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="choice-text">${choice.text}</div>
+                    <div class="choice-consequence">${choice.consequence}</div>
+                `;
+                
+                scene3Choices.appendChild(choiceCard);
+            });
+            
+            // 重新绑定事件监听器
+            document.querySelectorAll('#scene3Choices .choice-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const choice = this.dataset.choice;
+                    const ending = this.dataset.ending;
+                    
+                    selectedChoice2 = choice;
+                    updatePathIndicator();
+                    showEnding(ending);
+                    
+                    history.push("ending");
+                    updateProgressBar();
+                    updateBackButton();
+                });
+            });
+        }
+        
+        // 显示结局
+        function showEnding(endingType) {
+            const ending = storyData.endings[endingType];
+            const outcomeContainer = document.getElementById('outcomeContainer');
+            const sceneContainer = document.querySelector('.story-container');
+            
+            // 隐藏场景容器，显示结局
+            sceneContainer.style.display = 'none';
+            outcomeContainer.classList.add('show');
+            
+            // 设置结局内容
+            document.getElementById('outcomeIcon').className = `outcome-icon ${ending.icon}`;
+            document.getElementById('outcomeTitle').textContent = ending.title;
+            document.getElementById('outcomeText').textContent = ending.text;
+            
+            // 设置统计数据
+            document.getElementById('statWorld').textContent = storyData.worldNames[selectedWorld] || "未知";
+            document.getElementById('statChoice1').textContent = storyData.choiceNames[selectedChoice1] || "未知";
+            document.getElementById('statChoice2').textContent = storyData.choiceNames[selectedChoice2] || "未知";
+            document.getElementById('statEnding').textContent = ending.stats.ending;
+            
+            // 更新步骤
+            document.getElementById('step4').classList.add('active');
+            document.getElementById('step3').classList.remove('active');
+            document.getElementById('step3').classList.add('completed');
+            
+            // 更新进度条
+            document.getElementById('progressBar').style.width = '100%';
+        }
+        
+        // 切换场景
+        function changeScene(sceneId) {
+            // 隐藏所有场景
+            document.querySelectorAll('.story-content').forEach(scene => {
+                scene.classList.remove('active');
+            });
+            
+            // 显示目标场景
+            document.getElementById(sceneId).classList.add('active');
+            
+            // 更新步骤高亮
+            updateStepHighlights(sceneId);
+        }
+        
+        // 更新步骤高亮
+        function updateStepHighlights(sceneId) {
+            // 重置所有步骤
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // 根据场景设置活动步骤
+            if (sceneId === "scene1") {
+                document.getElementById('step1').classList.add('active');
+            } else if (sceneId === "scene2") {
+                document.getElementById('step2').classList.add('active');
+                document.getElementById('step1').classList.add('completed');
+            } else if (sceneId === "scene3") {
+                document.getElementById('step3').classList.add('active');
+                document.getElementById('step1').classList.add('completed');
+                document.getElementById('step2').classList.add('completed');
+            }
+        }
+        
+        // 更新进度条
+        function updateProgressBar() {
+            let progress = 0;
+            
+            if (currentScene === "scene1") {
+                progress = 0;
+            } else if (currentScene === "scene2") {
+                progress = 33;
+            } else if (currentScene === "scene3") {
+                progress = 66;
+            } else if (currentScene === "ending") {
+                progress = 100;
+            }
+            
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+        
+        // 更新路径指示器
+        function updatePathIndicator() {
+            const pathIndicator = document.getElementById('pathIndicator');
+            let pathText = "尚未选择";
+            
+            if (selectedWorld) {
+                pathText = storyData.worldNames[selectedWorld];
+                
+                if (selectedChoice1) {
+                    pathText += ` → ${storyData.choiceNames[selectedChoice1]}`;
+                    
+                    if (selectedChoice2) {
+                        pathText += ` → ${storyData.choiceNames[selectedChoice2]}`;
+                    }
+                }
+            }
+            
+            pathIndicator.querySelector('.path-value').textContent = pathText;
+        }
+        
+        // 更新返回按钮状态
+        function updateBackButton() {
+            const backBtn = document.getElementById('backBtn');
+            
+            if (history.length > 1 && currentScene !== "ending") {
+                backBtn.disabled = false;
+            } else {
+                backBtn.disabled = true;
+            }
+        }
+        
+        // 返回上一步
+        function goBack() {
+            if (history.length <= 1) return;
+            
+            // 如果当前是结局，需要重新显示场景容器
+            if (currentScene === "ending") {
+                document.querySelector('.story-container').style.display = 'block';
+                document.getElementById('outcomeContainer').classList.remove('show');
+                document.getElementById('step4').classList.remove('active');
+            }
+            
+            // 移除当前场景
+            history.pop();
+            
+            // 获取上一个场景
+            const prevScene = history[history.length - 1];
+            currentScene = prevScene;
+            
+            // 切换场景
+            changeScene(prevScene);
+            updateProgressBar();
+            updateBackButton();
+            
+            // 如果回到scene1，重置选择
+            if (prevScene === "scene1") {
+                selectedWorld = null;
+                selectedChoice1 = null;
+                selectedChoice2 = null;
+                updatePathIndicator();
+            }
+        }
+        
+        // 显示提示
+        function showHint() {
+            let hintText = "";
+            
+            if (currentScene === "scene1") {
+                hintText = "每个世界都有独特的挑战和价值观。选择最吸引你的世界，或最能体现你价值观的世界。";
+            } else if (currentScene === "scene2") {
+                hintText = "这个选择将决定你在平行世界中的角色和立场。考虑每个选项的长期影响。";
+            } else if (currentScene === "scene3") {
+                hintText = "这是最终抉择，将决定故事的结局。英雄结局需要牺牲，平衡结局寻求妥协，现实结局接受限制。";
+            } else if (currentScene === "ending") {
+                hintText = "你已经完成了故事！可以重新开始体验不同的选择组合。";
+            }
+            
+            alert(hintText);
+        }
+        
+        // 重置故事
+        function resetStory() {
+            // 重置状态
+            currentScene = "scene1";
+            selectedWorld = null;
+            selectedChoice1 = null;
+            selectedChoice2 = null;
+            history = ["scene1"];
+            
+            // 重置UI
+            changeScene("scene1");
+            updateProgressBar();
+            updatePathIndicator();
+            updateBackButton();
+            
+            // 隐藏结局，显示场景容器
+            document.querySelector('.story-container').style.display = 'block';
+            document.getElementById('outcomeContainer').classList.remove('show');
+            
+            // 重置步骤
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            document.getElementById('step1').classList.add('active');
+        }
+    </script>
+</body>
+</html>

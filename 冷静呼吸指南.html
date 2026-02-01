@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冷静呼吸指南 - 心灵减压卡片</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #e6f7ff 0%, #f0f9ff 50%, #f5f7fa 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .card-container {
+            width: 100%;
+            max-width: 800px;
+            perspective: 1000px;
+        }
+        
+        .card {
+            background: linear-gradient(145deg, #ffffff, #f5f7fa);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 100, 200, 0.1),
+                        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+            overflow: hidden;
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background: linear-gradient(90deg, #4b6cb7, #182848);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .card-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .card-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            position: relative;
+        }
+        
+        .card-body {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #4b6cb7;
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateX(5px);
+        }
+        
+        .section-title {
+            color: #182848;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #4b6cb7;
+        }
+        
+        .breathing-guide {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(75, 108, 183, 0.2),
+                        inset 0 5px 10px rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .breathing-circle::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(#4b6cb7 0%, #182848 100%);
+            opacity: 0.1;
+        }
+        
+        .breathing-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #182848;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .breathing-timer {
+            font-size: 1.2rem;
+            color: #4b6cb7;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .breathing-steps {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .step {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            width: 140px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #4b6cb7;
+            color: white;
+            border-radius: 50%;
+            line-height: 30px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: #182848;
+            margin-bottom: 5px;
+        }
+        
+        .step-duration {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* 正能量收集游戏样式 */
+        .game-section {
+            text-align: center;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            min-height: 350px;
+            overflow: hidden;
+        }
+        
+        .game-title {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #182848;
+            font-size: 1.3rem;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4b6cb7;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .game-area {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(180deg, #e6f7ff 0%, #f0f9ff 100%);
+            border-radius: 12px;
+            border: 2px dashed #bbdefb;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .energy-particle {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        
+        .energy-particle:hover {
+            transform: scale(1.2);
+        }
+        
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .game-btn {
+            padding: 12px 25px;
+            background: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 10px rgba(75, 108, 183, 0.3);
+        }
+        
+        .game-btn:hover {
+            background: #182848;
+            transform: translateY(-3px);
+        }
+        
+        .game-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .game-message {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #4b6cb7;
+            min-height: 25px;
+        }
+        
+        .completion-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease;
+            z-index: 20;
+        }
+        
+        .completion-animation.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .completion-icon {
+            font-size: 4rem;
+            color: #4b6cb7;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .completion-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #182848;
+            margin-bottom: 10px;
+        }
+        
+        .completion-subtext {
+            font-size: 1rem;
+            color: #666;
+            text-align: center;
+            max-width: 80%;
+        }
+        
+        .calm-switch-section {
+            text-align: center;
+        }
+        
+        .calm-switch {
+            display: inline-block;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(145deg, #4b6cb7, #182848);
+            border-radius: 50%;
+            margin: 20px auto;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(75, 108, 183, 0.4),
+                        0 0 0 10px rgba(75, 108, 183, 0.1);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .calm-switch:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(75, 108, 183, 0.5),
+                        0 0 0 10px rgba(75, 108, 183, 0.2);
+        }
+        
+        .calm-switch:active {
+            transform: scale(0.95);
+        }
+        
+        .affirmation {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #182848;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 3px solid #4b6cb7;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .affirmation.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+        }
+        
+        .tip {
+            background: rgba(75, 108, 183, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #4b6cb7;
+        }
+        
+        @media (max-width: 768px) {
+            .card-body {
+                padding: 25px;
+            }
+            
+            .card-title {
+                font-size: 2.2rem;
+            }
+            
+            .breathing-circle {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .breathing-steps {
+                gap: 10px;
+            }
+            
+            .step {
+                width: calc(50% - 20px);
+                min-width: 120px;
+            }
+            
+            .game-stats {
+                gap: 10px;
+            }
+            
+            .stat-value {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-header {
+                padding: 20px;
+            }
+            
+            .card-title {
+                font-size: 1.8rem;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+            
+            .breathing-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .breathing-text {
+                font-size: 1.5rem;
+            }
+            
+            .step {
+                width: 100%;
+            }
+            
+            .game-btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 4s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .breathing-animation {
+            animation: breathe 16s infinite ease-in-out;
+        }
+        
+        @keyframes breathe {
+            0%, 100% { 
+                transform: scale(1);
+                background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+            }
+            25% { 
+                transform: scale(1.1);
+                background: linear-gradient(145deg, #bbdefb, #90caf9);
+            }
+            50% { 
+                transform: scale(1);
+                background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+            }
+            75% { 
+                transform: scale(0.9);
+                background: linear-gradient(145deg, #f0f9ff, #e3f2fd);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">冷静呼吸指南</h1>
+                <p class="card-subtitle">正念呼吸 · 心灵减压 · 一分钟回归平静</p>
+            </div>
+            
+            <div class="card-body">
+                <div class="section">
+                    <h2 class="section-title"><i class="fas fa-wind"></i> 正念呼吸口诀</h2>
+                    <div class="breathing-guide">
+                        <p>跟随下面的呼吸圈，进行4-7-8呼吸法：吸气4秒，屏息7秒，呼气8秒</p>
+                        
+                        <div class="breathing-circle breathing-animation">
+                            <div class="breathing-text" id="breath-text">吸气</div>
+                            <div class="breathing-timer" id="breath-timer">4秒</div>
+                        </div>
+                        
+                        <div class="breathing-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-title">吸气</div>
+                                <div class="step-duration">4秒钟</div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-title">屏息</div>
+                                <div class="step-duration">7秒钟</div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-title">呼气</div>
+                                <div class="step-duration">8秒钟</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip">
+                        <i class="fas fa-lightbulb"></i> 小贴士：每天练习几次4-7-8呼吸法，可以有效降低焦虑水平，改善睡眠质量。
+                    </div>
+                </div>
+                
+                <!-- 替换音频部分为正能量收集游戏 -->
+                <div class="section">
+                    <h2 class="section-title"><i class="fas fa-gamepad"></i> 正能量收集游戏</h2>
+                    <div class="game-section">
+                        <p>点击收集出现的正能量词语，积累你的平静能量！</p>
+                        
+                        <div class="game-container">
+                            <div class="game-title">收集10个正能量词语，获得平静祝福</div>
+                            
+                            <div class="game-stats">
+                                <div class="stat">
+                                    <div class="stat-value" id="collected-count">0</div>
+                                    <div class="stat-label">已收集</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="target-count">10</div>
+                                    <div class="stat-label">目标</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value" id="time-left">60</div>
+                                    <div class="stat-label">剩余秒数</div>
+                                </div>
+                            </div>
+                            
+                            <div class="game-area" id="game-area">
+                                <!-- 能量粒子将在这里动态生成 -->
+                            </div>
+                            
+                            <div class="game-message" id="game-message">点击开始按钮，收集出现的正能量词语！</div>
+                            
+                            <div class="game-controls">
+                                <button class="game-btn" id="start-game-btn">
+                                    <i class="fas fa-play-circle"></i> 开始游戏
+                                </button>
+                                <button class="game-btn" id="reset-game-btn">
+                                    <i class="fas fa-redo"></i> 重新开始
+                                </button>
+                            </div>
+                            
+                            <!-- 完成动画 -->
+                            <div class="completion-animation" id="completion-animation">
+                                <div class="completion-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="completion-text">恭喜！你收集了满满的正能量！</div>
+                                <div class="completion-subtext">你已经积累了足够的平静能量，现在可以更好地面对挑战了！</div>
+                            </div>
+                        </div>
+                        
+                        <div class="tip">
+                            <i class="fas fa-heart"></i> 原理：通过积极互动和正向反馈，大脑会释放多巴胺，提升情绪和自信心。
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2 class="section-title"><i class="fas fa-power-off"></i> 冷静开关</h2>
+                    <div class="calm-switch-section">
+                        <p>当你感到焦虑时，点击下面的"冷静开关"，获取积极心理暗示</p>
+                        
+                        <div class="calm-switch pulse" id="calm-switch">
+                            点击激活
+                        </div>
+                        
+                        <div class="affirmation" id="affirmation">
+                            <!-- 积极心理暗示将在这里显示 -->
+                        </div>
+                        
+                        <div class="tip">
+                            <i class="fas fa-brain"></i> 原理：积极的心理暗示能够重构你的思维模式，降低压力激素水平。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2023 心灵减压卡片 | 建议每天使用1-3次，每次1-5分钟</p>
+                <p>此工具为心理辅助工具，不能替代专业心理治疗</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 呼吸动画控制
+        const breathText = document.getElementById('breath-text');
+        const breathTimer = document.getElementById('breath-timer');
+        const breathStates = [
+            { text: "吸气", time: 4, color: "#4b6cb7" },
+            { text: "屏息", time: 7, color: "#182848" },
+            { text: "呼气", time: 8, color: "#3a7bd5" }
+        ];
+        
+        let breathIndex = 0;
+        let breathCounter = breathStates[0].time;
+        let breathInterval;
+        
+        function startBreathingGuide() {
+            if (breathInterval) clearInterval(breathInterval);
+            
+            breathIndex = 0;
+            breathCounter = breathStates[0].time;
+            updateBreathingDisplay();
+            
+            breathInterval = setInterval(() => {
+                breathCounter--;
+                
+                if (breathCounter <= 0) {
+                    breathIndex = (breathIndex + 1) % breathStates.length;
+                    breathCounter = breathStates[breathIndex].time;
+                }
+                
+                updateBreathingDisplay();
+            }, 1000);
+        }
+        
+        function updateBreathingDisplay() {
+            breathText.textContent = breathStates[breathIndex].text;
+            breathTimer.textContent = breathCounter + "秒";
+            
+            // 更新呼吸圈的样式
+            const breathingCircle = document.querySelector('.breathing-circle');
+            breathingCircle.style.background = `linear-gradient(145deg, ${breathIndex === 0 ? '#e3f2fd, #bbdefb' : breathIndex === 1 ? '#bbdefb, #90caf9' : '#f0f9ff, #e3f2fd'})`;
+        }
+        
+        // 正能量收集游戏
+        const gameArea = document.getElementById('game-area');
+        const collectedCountElement = document.getElementById('collected-count');
+        const timeLeftElement = document.getElementById('time-left');
+        const gameMessageElement = document.getElementById('game-message');
+        const startGameBtn = document.getElementById('start-game-btn');
+        const resetGameBtn = document.getElementById('reset-game-btn');
+        const completionAnimation = document.getElementById('completion-animation');
+        
+        // 正能量词语库
+        const positiveWords = [
+            "平静", "专注", "自信", "勇气", "平和",
+            "耐心", "乐观", "感恩", "放松", "希望",
+            "坚韧", "包容", "智慧", "喜悦", "安宁"
+        ];
+        
+        // 能量粒子颜色
+        const particleColors = [
+            "#4b6cb7", "#3a7bd5", "#00d2ff", "#5d26c1", "#a8ff78",
+            "#182848", "#ff7e5f", "#feb47b", "#6a11cb", "#2575fc"
+        ];
+        
+        let gameActive = false;
+        let collectedCount = 0;
+        let timeLeft = 60;
+        let gameTimer;
+        let particleInterval;
+        let particles = [];
+        
+        // 生成随机位置
+        function getRandomPosition() {
+            const areaWidth = gameArea.offsetWidth - 40;
+            const areaHeight = gameArea.offsetHeight - 40;
+            
+            return {
+                x: Math.floor(Math.random() * areaWidth),
+                y: Math.floor(Math.random() * areaHeight)
+            };
+        }
+        
+        // 创建能量粒子
+        function createParticle() {
+            if (!gameActive || particles.length >= 8) return;
+            
+            const particle = document.createElement('div');
+            particle.className = 'energy-particle float';
+            
+            // 随机选择词语和颜色
+            const word = positiveWords[Math.floor(Math.random() * positiveWords.length)];
+            const color = particleColors[Math.floor(Math.random() * particleColors.length)];
+            
+            particle.textContent = word;
+            particle.style.backgroundColor = color;
+            particle.style.color = 'white';
+            
+            // 设置随机位置
+            const position = getRandomPosition();
+            particle.style.left = `${position.x}px`;
+            particle.style.top = `${position.y}px`;
+            
+            // 添加点击事件
+            particle.addEventListener('click', () => {
+                if (!gameActive) return;
+                
+                // 收集粒子
+                collectParticle(particle);
+            });
+            
+            gameArea.appendChild(particle);
+            particles.push(particle);
+            
+            // 设置粒子自动消失
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.remove();
+                    particles = particles.filter(p => p !== particle);
+                }
+            }, 3000);
+        }
+        
+        // 收集能量粒子
+        function collectParticle(particle) {
+            // 播放点击效果
+            particle.style.transform = 'scale(1.5)';
+            particle.style.opacity = '0';
+            
+            // 更新计数
+            collectedCount++;
+            collectedCountElement.textContent = collectedCount;
+            
+            // 显示反馈消息
+            const messages = [
+                "太好了！",
+                "继续收集！",
+                "正能量+1",
+                "保持专注！",
+                "做得好！"
+            ];
+            gameMessageElement.textContent = messages[Math.floor(Math.random() * messages.length)];
+            
+            // 检查是否完成目标
+            if (collectedCount >= 10) {
+                completeGame();
+            }
+            
+            // 移除粒子
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.remove();
+                    particles = particles.filter(p => p !== particle);
+                }
+            }, 300);
+        }
+        
+        // 开始游戏
+        function startGame() {
+            if (gameActive) return;
+            
+            gameActive = true;
+            collectedCount = 0;
+            timeLeft = 60;
+            
+            collectedCountElement.textContent = collectedCount;
+            timeLeftElement.textContent = timeLeft;
+            gameMessageElement.textContent = "点击出现的正能量词语！";
+            completionAnimation.classList.remove('show');
+            
+            // 禁用开始按钮，启用重置按钮
+            startGameBtn.disabled = true;
+            startGameBtn.innerHTML = '<i class="fas fa-play-circle"></i> 游戏中...';
+            startGameBtn.style.opacity = '0.7';
+            
+            // 开始计时器
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                timeLeftElement.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+            
+            // 开始生成粒子
+            particleInterval = setInterval(createParticle, 800);
+            
+            // 初始生成几个粒子
+            for (let i = 0; i < 3; i++) {
+                setTimeout(createParticle, i * 300);
+            }
+        }
+        
+        // 完成游戏
+        function completeGame() {
+            clearInterval(gameTimer);
+            clearInterval(particleInterval);
+            gameActive = false;
+            
+            // 显示完成动画
+            completionAnimation.classList.add('show');
+            gameMessageElement.textContent = "恭喜！你成功收集了10个正能量词语！";
+            
+            // 移除所有剩余粒子
+            particles.forEach(particle => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            });
+            particles = [];
+            
+            // 恢复按钮状态
+            startGameBtn.disabled = false;
+            startGameBtn.innerHTML = '<i class="fas fa-play-circle"></i> 再玩一次';
+            startGameBtn.style.opacity = '1';
+        }
+        
+        // 结束游戏（时间到）
+        function endGame() {
+            clearInterval(gameTimer);
+            clearInterval(particleInterval);
+            gameActive = false;
+            
+            // 移除所有粒子
+            particles.forEach(particle => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            });
+            particles = [];
+            
+            if (collectedCount >= 10) {
+                gameMessageElement.textContent = "时间到！你成功完成了目标！";
+                completionAnimation.classList.add('show');
+            } else {
+                gameMessageElement.textContent = `时间到！你收集了${collectedCount}个词语，继续努力！`;
+            }
+            
+            // 恢复按钮状态
+            startGameBtn.disabled = false;
+            startGameBtn.innerHTML = '<i class="fas fa-play-circle"></i> 再试一次';
+            startGameBtn.style.opacity = '1';
+        }
+        
+        // 重置游戏
+        function resetGame() {
+            clearInterval(gameTimer);
+            clearInterval(particleInterval);
+            gameActive = false;
+            
+            collectedCount = 0;
+            timeLeft = 60;
+            
+            collectedCountElement.textContent = collectedCount;
+            timeLeftElement.textContent = timeLeft;
+            gameMessageElement.textContent = "点击开始按钮，收集出现的正能量词语！";
+            completionAnimation.classList.remove('show');
+            
+            // 移除所有粒子
+            particles.forEach(particle => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            });
+            particles = [];
+            
+            // 恢复按钮状态
+            startGameBtn.disabled = false;
+            startGameBtn.innerHTML = '<i class="fas fa-play-circle"></i> 开始游戏';
+            startGameBtn.style.opacity = '1';
+        }
+        
+        // 冷静开关 - 积极心理暗示
+        const calmSwitch = document.getElementById('calm-switch');
+        const affirmation = document.getElementById('affirmation');
+        
+        const affirmations = [
+            "我现在很平静，我可以处理好一切。",
+            "我的呼吸平稳，我的思绪清晰。",
+            "我拥有应对挑战所需的一切内在资源。",
+            "每一次呼吸都让我更加放松和专注。",
+            "我释放所有紧张和焦虑，接纳当下的平静。",
+            "我的内心如同平静的湖面，清澈而安宁。",
+            "我专注于此时此刻，而非担忧未来。",
+            "我选择平静，我选择放松，我选择相信自己。",
+            "紧张只是暂时的，平静是我永恒的选择。",
+            "我深呼吸，将平静吸入，将压力呼出。"
+        ];
+        
+        calmSwitch.addEventListener('click', function() {
+            // 添加点击效果
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+            
+            // 随机选择一条积极心理暗示
+            const randomIndex = Math.floor(Math.random() * affirmations.length);
+            affirmation.textContent = affirmations[randomIndex];
+            
+            // 显示积极心理暗示
+            affirmation.classList.remove('show');
+            setTimeout(() => {
+                affirmation.classList.add('show');
+            }, 10);
+            
+            // 5秒后自动隐藏
+            setTimeout(() => {
+                affirmation.classList.remove('show');
+            }, 8000);
+        });
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            startBreathingGuide();
+            
+            // 游戏事件绑定
+            startGameBtn.addEventListener('click', startGame);
+            resetGameBtn.addEventListener('click', resetGame);
+            
+            // 自适应游戏区域大小
+            function updateGameAreaSize() {
+                // 确保游戏区域有合适的高度
+                const gameContainer = document.querySelector('.game-container');
+                if (gameContainer && window.innerWidth <= 768) {
+                    gameContainer.style.minHeight = '320px';
+                }
+            }
+            
+            window.addEventListener('resize', updateGameAreaSize);
+            updateGameAreaSize();
+        });
+    </script>
+</body>
+</html>

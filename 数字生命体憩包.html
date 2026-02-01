@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字生命体憩包 - 数字清净方案</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            /* 主色调 - 更柔和的配色方案 */
+            --primary: #4a9c8f;
+            --primary-light: #7ac8bb;
+            --primary-dark: #2d7a74;
+            --secondary: #3a506b;
+            --accent: #e6b450;
+            --accent-light: #f4e4c1;
+            --light: #f8fafc;
+            --light-gray: #e9edf1;
+            --medium-gray: #d1d9e3;
+            --text: #2d3748;
+            --text-light: #718096;
+            --text-lighter: #a0aec0;
+            
+            /* 功能色 */
+            --success: #48bb78;
+            --warning: #ed8936;
+            --danger: #f56565;
+            --info: #4299e1;
+            
+            /* 设计元素 */
+            --border-radius: 16px;
+            --border-radius-sm: 10px;
+            --border-radius-lg: 24px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 模块连接提示 */
+        .module-connection {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: var(--border-radius-sm);
+            padding: 1.2rem;
+            margin-top: 1.2rem;
+            font-size: 0.95rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .connection-highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* 功能导航 */
+        .feature-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-btn {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-btn:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-btn.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 1150px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 功能卡片 */
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 6px 15px rgba(74, 156, 143, 0.3);
+        }
+
+        .feature-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .feature-description {
+            color: var(--text-light);
+            margin-bottom: 1.8rem;
+            flex-grow: 1;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* 交互区域样式 */
+        .interaction-area {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            margin-top: 1.2rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        /* 信息食谱定制样式 */
+        .info-sources-container {
+            margin-bottom: 1.8rem;
+        }
+
+        .source-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background-color: white;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 12px;
+            border-left: 5px solid var(--primary);
+            transition: var(--transition);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .source-item:hover {
+            background-color: rgba(74, 156, 143, 0.03);
+            transform: translateX(5px);
+        }
+
+        .source-name {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .source-type {
+            font-size: 0.8rem;
+            background-color: var(--light-gray);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .source-type.deep {
+            background-color: rgba(74, 156, 143, 0.15);
+            color: var(--primary-dark);
+        }
+
+        .source-type.snack {
+            background-color: rgba(230, 180, 80, 0.15);
+            color: #b87e1f;
+        }
+
+        .source-type.neutral {
+            background-color: rgba(209, 217, 227, 0.5);
+            color: var(--text-light);
+        }
+
+        .source-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .percentage-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .percentage-slider {
+            width: 160px;
+            height: 8px;
+            appearance: none;
+            -webkit-appearance: none;
+            background: linear-gradient(to right, var(--primary-light), var(--primary-dark));
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .percentage-slider::-webkit-slider-thumb {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .percentage-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .percentage-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .percentage-value {
+            font-weight: 700;
+            min-width: 45px;
+            text-align: right;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--border-radius-sm);
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(74, 156, 143, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 156, 143, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-gray);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--medium-gray);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #c53030 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(245, 101, 101, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 101, 101, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #2f855a 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(72, 187, 120, 0.4);
+        }
+
+        .add-source-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .form-input {
+            flex-grow: 1;
+            padding: 14px 18px;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            min-width: 260px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 156, 143, 0.2);
+        }
+
+        .form-select {
+            padding: 14px 18px;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 156, 143, 0.2);
+        }
+
+        /* 提示框样式 */
+        .tip-box {
+            background-color: var(--accent-light);
+            border-left: 5px solid var(--accent);
+            padding: 1.2rem;
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+        }
+
+        .tip-box i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        /* 统计信息 */
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(74, 156, 143, 0.05) 0%, rgba(230, 180, 80, 0.05) 100%);
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            margin: 1.8rem 0;
+            border: 1px solid rgba(74, 156, 143, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* 存储记录样式 */
+        .storage-section {
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .storage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .record-list {
+            margin-top: 1.2rem;
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            background-color: white;
+        }
+
+        .record-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .record-list::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 4px;
+        }
+
+        .record-list::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+
+        .record-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 18px;
+            background-color: white;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary-light);
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+        }
+
+        .record-item:hover {
+            background-color: rgba(74, 156, 143, 0.03);
+            transform: translateX(3px);
+        }
+
+        .record-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .record-name {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .record-meta {
+            font-size: 0.85rem;
+            color: var(--text-lighter);
+        }
+
+        .record-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+            color: var(--light-gray);
+            opacity: 0.6;
+        }
+
+        /* 数字边界守卫样式 */
+        .boundary-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 1.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .boundary-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .boundary-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border-top: 4px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .boundary-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .boundary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .boundary-title {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.15rem;
+        }
+
+        .boundary-status {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background-color: rgba(72, 187, 120, 0.15);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .boundary-status.over {
+            background-color: rgba(245, 101, 101, 0.15);
+            color: var(--danger);
+        }
+
+        .boundary-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .boundary-slider-container {
+            margin: 18px 0;
+        }
+
+        .boundary-limit {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .boundary-alert {
+            background: linear-gradient(135deg, rgba(255, 243, 205, 0.8) 0%, rgba(255, 248, 225, 0.8) 100%);
+            border-left: 5px solid var(--warning);
+            padding: 16px;
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .boundary-alert i {
+            color: var(--warning);
+            margin-top: 3px;
+        }
+
+        /* 徽章选择区域 */
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 1.8rem 0;
+        }
+
+        .badge-option {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            flex: 1;
+            min-width: 170px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .badge-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .badge-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(74, 156, 143, 0.05);
+            box-shadow: 0 8px 25px rgba(74, 156, 143, 0.15);
+        }
+
+        .badge-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .badge-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-size: 1.15rem;
+        }
+
+        .badge-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* 异步连接信物样式 */
+        .message-input-container {
+            position: relative;
+            margin-bottom: 1.8rem;
+        }
+
+        .message-input {
+            width: 100%;
+            height: 160px;
+            padding: 18px;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+            font-size: 1.05rem;
+            resize: vertical;
+            transition: var(--transition);
+            font-family: inherit;
+            line-height: 1.6;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 156, 143, 0.2);
+        }
+
+        .char-counter {
+            position: absolute;
+            bottom: 12px;
+            right: 18px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .bottle-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .message-display {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-top: 1.8rem;
+            border-left: 6px solid var(--primary-light);
+            position: relative;
+            min-height: 140px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .message-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .message-mood {
+            font-size: 0.9rem;
+            color: var(--primary);
+            background-color: rgba(74, 156, 143, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .message-content {
+            line-height: 1.7;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        /* 特定日期发送区域 */
+        .specific-date-container {
+            background-color: rgba(74, 156, 143, 0.05);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px dashed rgba(74, 156, 143, 0.3);
+        }
+
+        .date-picker-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .date-input {
+            padding: 12px 16px;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            min-width: 200px;
+        }
+
+        /* 应用使用感净化插件样式 */
+        .visual-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 1.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .visual-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .visual-option {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 24px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .visual-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .visual-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(74, 156, 143, 0.05);
+            box-shadow: 0 8px 25px rgba(74, 156, 143, 0.15);
+        }
+
+        .visual-icon {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+        }
+
+        .visual-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .visual-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* 通知管理 */
+        .notification-list {
+            margin: 1.8rem 0;
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary-light);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+
+        .notification-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .notification-icon {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .notification-details h4 {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .notification-details p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .notification-toggle {
+            position: relative;
+            display: inline-block;
+            width: 54px;
+            height: 28px;
+        }
+
+        .notification-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .notification-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--medium-gray);
+            transition: var(--transition);
+            border-radius: 28px;
+        }
+
+        .notification-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .notification-slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .notification-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--light-gray);
+            margin-top: 2.5rem;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* 模态框 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(25px);
+            transition: transform 0.3s;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+            background-color: rgba(245, 101, 101, 0.1);
+        }
+
+        .modal-body {
+            margin-bottom: 1.8rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        
+        /* 保存成功提示 */
+        .save-success {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--success) 0%, #2f855a 100%);
+            color: white;
+            padding: 16px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(100px);
+            opacity: 0;
+            transition: transform 0.4s, opacity 0.4s;
+        }
+        
+        .save-success.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <i class="fas fa-spa logo-icon"></i>
+                <h1>数字生命体憩包</h1>
+            </div>
+            <p class="subtitle">针对感受到数字过载、信息焦虑、线上社交疲劳的用户，提供在数字世界中的"清净"方案。帮助您重新掌控数字生活，恢复内心平静。</p>
+            
+            <!-- 模块连接提示 -->
+            <div class="module-connection">
+                <p><i class="fas fa-link"></i> 提示：四个模块相互关联，<span class="connection-highlight">优化信息食谱</span>可减少<span class="connection-highlight">数字边界压力</span>，<span class="connection-highlight">净化应用使用感</span>有助于更好享受<span class="connection-highlight">异步连接</span>的宁静。</p>
+            </div>
+            
+            <!-- 功能导航 -->
+            <div class="feature-nav">
+                <button class="feature-btn active" data-target="info-diet">
+                    <i class="fas fa-utensils"></i> 信息食谱定制
+                </button>
+                <button class="feature-btn" data-target="boundary-guard">
+                    <i class="fas fa-shield-alt"></i> 数字边界守卫
+                </button>
+                <button class="feature-btn" data-target="async-connection">
+                    <i class="fas fa-comment-dots"></i> 异步连接信物
+                </button>
+                <button class="feature-btn" data-target="app-purify">
+                    <i class="fas fa-mobile-alt"></i> 应用使用感净化
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 信息食谱定制 -->
+            <section class="feature-card fade-in" id="info-diet">
+                <div class="feature-header">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h2 class="feature-title">信息食谱定制</h2>
+                </div>
+                <p class="feature-description">引导您像搭配营养一样，审视并规划自己的信息摄入来源。增加"深度阅读"比重，减少"情绪零食"，培养健康的信息饮食习惯。</p>
+                
+                <!-- 提示框 -->
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>建议：</strong> 深度阅读比例建议保持在30%以上，社交媒体等"情绪零食"控制在25%以下。合理的信息搭配可减少焦虑，提升专注力。
+                </div>
+                
+                <div class="interaction-area">
+                    <h3 class="section-title"><i class="fas fa-chart-pie"></i> 当前信息摄入比例</h3>
+                    
+                    <div class="info-sources-container" id="info-sources-list">
+                        <!-- 信息源会通过JS动态生成 -->
+                    </div>
+                    
+                    <!-- 统计信息 -->
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <div class="stat-value" id="deep-reading-percent">0%</div>
+                            <div class="stat-label">深度阅读比例</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="snack-percent">0%</div>
+                            <div class="stat-label">情绪零食比例</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="total-sources">0</div>
+                            <div class="stat-label">信息源数量</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 添加新信息源表单 -->
+                    <div class="add-source-form">
+                        <input type="text" class="form-input" id="new-source-name" placeholder="输入信息源名称，例如：专业博客、电子书...">
+                        <select class="form-select" id="new-source-type">
+                            <option value="deep">深度阅读</option>
+                            <option value="neutral">中性信息</option>
+                            <option value="snack">情绪零食</option>
+                        </select>
+                        <button class="btn btn-primary" id="add-source-btn">
+                            <i class="fas fa-plus"></i> 添加信息源
+                        </button>
+                    </div>
+                    
+                    <!-- 存储记录 -->
+                    <div class="storage-section">
+                        <div class="storage-header">
+                            <h3 class="section-title"><i class="fas fa-save"></i> 存储记录</h3>
+                            <button class="btn btn-secondary btn-sm" id="clear-records-btn">
+                                <i class="fas fa-trash-alt"></i> 清空记录
+                            </button>
+                        </div>
+                        
+                        <div class="record-list" id="info-diet-records">
+                            <!-- 存储记录会通过JS动态生成 -->
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn btn-success" id="save-info-diet-btn">
+                                <i class="fas fa-save"></i> 保存当前信息食谱
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 数字边界守卫 -->
+            <section class="feature-card hidden" id="boundary-guard">
+                <div class="feature-header">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2 class="feature-title">数字边界守卫</h2>
+                </div>
+                <p class="feature-description">一套用于设置心理边界的虚拟标识和话术库。在社交软件中挂上"能量回复中"徽章，设置边界提醒，保持独立思考能力，防止数字过载。</p>
+                
+                <!-- 提示框 -->
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>建议：</strong> 根据您的信息食谱设置相应的数字边界。例如，如果社交媒体是您的"情绪零食"，建议设置每日使用时间限制。
+                </div>
+                
+                <div class="interaction-area">
+                    <h3 class="section-title"><i class="fas fa-exclamation-triangle"></i> 边界设置</h3>
+                    
+                    <div class="boundary-list" id="boundary-list">
+                        <!-- 边界设置会通过JS动态生成 -->
+                    </div>
+                    
+                    <!-- 添加新边界按钮 -->
+                    <div style="text-align: center; margin: 1.8rem 0;">
+                        <button class="btn btn-primary" id="add-boundary-btn">
+                            <i class="fas fa-plus"></i> 添加新边界
+                        </button>
+                    </div>
+                    
+                    <!-- 警示信息 -->
+                    <div class="boundary-alert" id="boundary-alert">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <strong>注意：</strong> <span id="alert-message">您的数字边界状态良好，继续保持！</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 虚拟徽章选择 -->
+                    <h3 class="section-title" style="margin-top: 1.8rem;"><i class="fas fa-medal"></i> 虚拟边界徽章</h3>
+                    <div class="tip-box">
+                        <i class="fas fa-info-circle"></i>
+                        选择一个徽章添加到您的社交软件简介中，友善地告知他人您的数字边界状态。
+                    </div>
+                    
+                    <div class="badge-container">
+                        <div class="badge-option" data-badge="energy">
+                            <div class="badge-icon">
+                                <i class="fas fa-battery-half"></i>
+                            </div>
+                            <div class="badge-title">能量回复中</div>
+                            <div class="badge-desc">请理解我需要时间恢复能量</div>
+                        </div>
+                        
+                        <div class="badge-option" data-badge="focus">
+                            <div class="badge-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="badge-title">深度工作模式</div>
+                            <div class="badge-desc">非紧急消息可能延迟回复</div>
+                        </div>
+                        
+                        <div class="badge-option" data-badge="offline">
+                            <div class="badge-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="badge-title">数字安息日</div>
+                            <div class="badge-desc">本周六离线，周一恢复联系</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 存储记录 -->
+                    <div class="storage-section">
+                        <div class="storage-header">
+                            <h3 class="section-title"><i class="fas fa-save"></i> 边界设置存储</h3>
+                            <button class="btn btn-secondary btn-sm" id="clear-boundary-records-btn">
+                                <i class="fas fa-trash-alt"></i> 清空记录
+                            </button>
+                        </div>
+                        
+                        <div class="record-list" id="boundary-records">
+                            <!-- 存储记录会通过JS动态生成 -->
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn btn-success" id="save-boundary-btn">
+                                <i class="fas fa-save"></i> 保存当前边界设置
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 异步连接信物 -->
+            <section class="feature-card hidden" id="async-connection">
+                <div class="feature-header">
+                    <div class="feature-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h2 class="feature-title">异步连接信物</h2>
+                </div>
+                <p class="feature-description">一种慢节奏的线上社交替代。写下所思所感，投入"漂流瓶"系统，随机或定向传递给不同日期的自己，体验非功利的连接，重拾内心宁静。</p>
+                
+                <!-- 提示框 -->
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>建议：</strong> 在完成"信息食谱优化"和"应用净化"后，您会有更多宁静时刻来记录内心感受。这些记录将成为您数字健康的宝贵见证。
+                </div>
+                
+                <div class="interaction-area">
+                    <h3 class="section-title"><i class="fas fa-feather-alt"></i> 写下今日思绪</h3>
+                    
+                    <div class="message-input-container">
+                        <textarea class="message-input" id="message-input" placeholder="写下您今天的感受、想法或观察... 这些文字将存入您的数字漂流瓶，在未来某天与您重逢。"></textarea>
+                        <div class="char-counter"><span id="char-count">0</span>/500</div>
+                    </div>
+                    
+                    <div class="bottle-controls">
+                        <button class="btn btn-primary" id="send-to-future-btn">
+                            <i class="fas fa-paper-plane"></i> 投入漂流瓶（发送给未来）
+                        </button>
+                        <button class="btn btn-secondary" id="random-message-btn">
+                            <i class="fas fa-random"></i> 随机抽取一个漂流瓶
+                        </button>
+                    </div>
+                    
+                    <!-- 特定日期发送区域 -->
+                    <div class="specific-date-container">
+                        <h4><i class="fas fa-calendar-alt"></i> 发送给特定日期的自己</h4>
+                        <div class="date-picker-row">
+                            <input type="date" class="date-input" id="specific-date-input">
+                            <button class="btn btn-primary" id="send-to-specific-date-btn">
+                                <i class="fas fa-calendar-check"></i> 发送到选定日期
+                            </button>
+                            <button class="btn btn-danger" id="clear-date-messages-btn">
+                                <i class="fas fa-trash"></i> 删除选定日期消息
+                            </button>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-light);">
+                            选择未来日期，将当前消息发送给那一天的自己。您也可以删除特定日期的所有消息。
+                        </p>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fas fa-inbox"></i> 今日漂流瓶</h3>
+                    <div class="message-display" id="message-display">
+                        <div class="message-header">
+                            <div class="message-date" id="display-date">2023年10月20日</div>
+                            <div class="message-mood" id="display-mood">平静</div>
+                        </div>
+                        <div class="message-content" id="display-content">
+                            今天尝试了完全离线半天，发现没有错过任何重要信息，但内心平静了许多。原来我们并不需要时刻在线。
+                        </div>
+                    </div>
+                    
+                    <!-- 存储记录 -->
+                    <div class="storage-section">
+                        <div class="storage-header">
+                            <h3 class="section-title"><i class="fas fa-save"></i> 漂流瓶存储</h3>
+                            <button class="btn btn-secondary btn-sm" id="clear-message-records-btn">
+                                <i class="fas fa-trash-alt"></i> 清空记录
+                            </button>
+                        </div>
+                        
+                        <div class="record-list" id="message-records">
+                            <!-- 存储记录会通过JS动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 应用使用感净化插件 -->
+            <section class="feature-card hidden" id="app-purify">
+                <div class="feature-header">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h2 class="feature-title">应用使用感净化插件</h2>
+                </div>
+                <p class="feature-description">提供一套视觉方案和操作建议，帮助您关闭非必要通知，将手机主屏简化为工具，重塑与设备的健康关系，减少数字干扰。</p>
+                
+                <!-- 提示框 -->
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>建议：</strong> 结合"数字边界守卫"模块的设置，优化应用通知管理。减少干扰后，您将更享受"异步连接"带来的宁静体验。
+                </div>
+                
+                <div class="interaction-area">
+                    <h3 class="section-title"><i class="fas fa-palette"></i> 视觉净化方案</h3>
+                    
+                    <div class="visual-options">
+                        <div class="visual-option selected" data-theme="dark">
+                            <div class="visual-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="visual-title">深色极简模式</div>
+                            <div class="visual-desc">减少视觉刺激，保护专注力，适合夜间使用</div>
+                        </div>
+                        
+                        <div class="visual-option" data-theme="nature">
+                            <div class="visual-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="visual-title">自然绿色主题</div>
+                            <div class="visual-desc">舒缓眼睛，营造宁静感，缓解视觉疲劳</div>
+                        </div>
+                        
+                        <div class="visual-option" data-theme="monochrome">
+                            <div class="visual-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="visual-title">单色专注模式</div>
+                            <div class="visual-desc">去除色彩干扰，提升效率，减少分心</div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fas fa-bell-slash"></i> 通知管理建议</h3>
+                    <div class="tip-box">
+                        <i class="fas fa-info-circle"></i>
+                        根据您在其他模块的设置，系统已为您生成个性化的通知管理建议。
+                    </div>
+                    
+                    <div class="notification-list" id="notification-list">
+                        <!-- 通知管理项会通过JS动态生成 -->
+                    </div>
+                    
+                    <h3 class="section-title" style="margin-top: 1.8rem;"><i class="fas fa-comment"></i> 您的感受记录</h3>
+                    <textarea class="message-input" id="purify-reflection" placeholder="记录您在使用这些净化方案后的感受和变化..." style="height: 120px;"></textarea>
+                    
+                    <!-- 存储记录 -->
+                    <div class="storage-section">
+                        <div class="storage-header">
+                            <h3 class="section-title"><i class="fas fa-save"></i> 净化方案存储</h3>
+                            <button class="btn btn-secondary btn-sm" id="clear-purify-records-btn">
+                                <i class="fas fa-trash-alt"></i> 清空记录
+                            </button>
+                        </div>
+                        
+                        <div class="record-list" id="purify-records">
+                            <!-- 存储记录会通过JS动态生成 -->
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <button class="btn btn-success" id="save-purify-btn">
+                                <i class="fas fa-save"></i> 保存当前净化方案
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 保存名称模态框 -->
+    <div class="modal" id="save-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">保存设置</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>为您的设置命名以便以后识别：</p>
+                <input type="text" class="form-input" id="save-name-input" placeholder="例如：工作专注模式、周末放松模式...">
+                <p style="margin-top: 12px; font-size: 0.9rem; color: var(--text-light);">名称将显示在存储记录中</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">取消</button>
+                <button class="btn btn-primary" id="modal-save">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 保存成功提示 -->
+    <div class="save-success" id="save-success">
+        <i class="fas fa-check-circle"></i>
+        <span>保存成功！数据已安全存储。</span>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>数字生命体憩包 - 您的数字清净方案 | 设计理念：减少数字过载，恢复内心平静</p>
+            <p style="margin-top: 0.8rem;">© 2023 数字健康研究所 | 本产品为概念设计，旨在促进数字健康意识</p>
+        </div>
+    </footer>
+
+    <script>
+        // 全局变量
+        let currentModule = 'info-diet';
+        let saveCallback = null;
+        
+        // 数据存储 - 使用更健壮的数据结构
+        const appData = {
+            infoDiet: {
+                sources: [],
+                records: []
+            },
+            boundary: {
+                boundaries: [],
+                selectedBadge: 'energy',
+                records: []
+            },
+            asyncConnection: {
+                messages: [],
+                records: []
+            },
+            appPurify: {
+                selectedTheme: 'dark',
+                notifications: [],
+                reflection: '',
+                records: []
+            },
+            // 添加元数据跟踪
+            _meta: {
+                version: '1.0.0',
+                lastUpdated: new Date().toISOString()
+            }
+        };
+
+        // 初始化数据
+        function initData() {
+            // 初始化信息食谱数据
+            if (!appData.infoDiet.sources || appData.infoDiet.sources.length === 0) {
+                appData.infoDiet.sources = [
+                    { id: 1, name: '社交媒体', type: 'snack', percentage: 35 },
+                    { id: 2, name: '新闻资讯', type: 'neutral', percentage: 25 },
+                    { id: 3, name: '深度阅读', type: 'deep', percentage: 20 },
+                    { id: 4, name: '娱乐视频', type: 'snack', percentage: 20 }
+                ];
+            }
+
+            // 初始化边界数据
+            if (!appData.boundary.boundaries || appData.boundary.boundaries.length === 0) {
+                appData.boundary.boundaries = [
+                    { id: 1, name: '社交媒体使用时间', current: 85, limit: 90, unit: '分钟', type: 'social' },
+                    { id: 2, name: '新闻资讯摄入', current: 25, limit: 30, unit: '分钟', type: 'news' }
+                ];
+            }
+
+            // 初始化异步连接数据
+            if (!appData.asyncConnection.messages || appData.asyncConnection.messages.length === 0) {
+                appData.asyncConnection.messages = [
+                    { 
+                        id: 1, 
+                        date: '2023年10月20日',
+                        originalDate: '2023-10-20',
+                        content: '今天尝试了完全离线半天，发现没有错过任何重要信息，但内心平静了许多。原来我们并不需要时刻在线。', 
+                        mood: '平静' 
+                    },
+                    { 
+                        id: 2, 
+                        date: '2023年10月15日',
+                        originalDate: '2023-10-15',
+                        content: '关闭了所有社交媒体的推送通知，世界并没有因此停止运转，但我获得了更多专注的时间。', 
+                        mood: '专注' 
+                    },
+                    { 
+                        id: 3, 
+                        date: '2023年10月10日',
+                        originalDate: '2023-10-10',
+                        content: '开始实践信息食谱，减少新闻摄入，增加深度阅读，感觉焦虑减轻了。', 
+                        mood: '满足' 
+                    }
+                ];
+            }
+
+            // 初始化应用净化数据
+            if (!appData.appPurify.notifications || appData.appPurify.notifications.length === 0) {
+                appData.appPurify.notifications = [
+                    { id: 1, name: '社交媒体通知', enabled: false, suggestion: '关闭所有推送，仅在主动打开应用时查看' },
+                    { id: 2, name: '新闻应用通知', enabled: true, suggestion: '每日仅早晚各推送一次重要新闻摘要' },
+                    { id: 3, name: '邮件通知', enabled: true, suggestion: '仅在工作时间推送工作相关邮件' },
+                    { id: 4, name: '购物应用通知', enabled: false, suggestion: '完全关闭，避免冲动消费提示' }
+                ];
+            }
+
+            // 确保所有数组都存在
+            appData.infoDiet.records = appData.infoDiet.records || [];
+            appData.boundary.records = appData.boundary.records || [];
+            appData.asyncConnection.records = appData.asyncConnection.records || [];
+            appData.appPurify.records = appData.appPurify.records || [];
+
+            // 从本地存储加载数据
+            loadFromLocalStorage();
+            
+            // 更新所有UI
+            updateAllUI();
+        }
+
+        // 本地存储功能 - 改进版本
+        function saveToLocalStorage() {
+            try {
+                // 更新元数据
+                appData._meta.lastUpdated = new Date().toISOString();
+                
+                // 保存到localStorage
+                localStorage.setItem('digitalRestPack_v2', JSON.stringify(appData));
+                console.log('数据保存成功:', appData._meta.lastUpdated);
+                return true;
+            } catch (e) {
+                console.error('保存数据失败:', e);
+                showToast('保存失败：本地存储可能已满或被禁用', 'danger');
+                return false;
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                // 尝试从新版本加载
+                const savedData = localStorage.getItem('digitalRestPack_v2');
+                
+                if (savedData) {
+                    const parsedData = JSON.parse(savedData);
+                    
+                    // 验证并合并数据
+                    if (parsedData.infoDiet && Array.isArray(parsedData.infoDiet.sources)) {
+                        appData.infoDiet.sources = parsedData.infoDiet.sources;
+                    }
+                    if (parsedData.infoDiet && Array.isArray(parsedData.infoDiet.records)) {
+                        appData.infoDiet.records = parsedData.infoDiet.records;
+                    }
+                    
+                    if (parsedData.boundary && Array.isArray(parsedData.boundary.boundaries)) {
+                        appData.boundary.boundaries = parsedData.boundary.boundaries;
+                    }
+                    if (parsedData.boundary && parsedData.boundary.selectedBadge) {
+                        appData.boundary.selectedBadge = parsedData.boundary.selectedBadge;
+                    }
+                    if (parsedData.boundary && Array.isArray(parsedData.boundary.records)) {
+                        appData.boundary.records = parsedData.boundary.records;
+                    }
+                    
+                    if (parsedData.asyncConnection && Array.isArray(parsedData.asyncConnection.messages)) {
+                        appData.asyncConnection.messages = parsedData.asyncConnection.messages;
+                    }
+                    
+                    if (parsedData.appPurify && parsedData.appPurify.selectedTheme) {
+                        appData.appPurify.selectedTheme = parsedData.appPurify.selectedTheme;
+                    }
+                    if (parsedData.appPurify && Array.isArray(parsedData.appPurify.notifications)) {
+                        appData.appPurify.notifications = parsedData.appPurify.notifications;
+                    }
+                    if (parsedData.appPurify && parsedData.appPurify.reflection !== undefined) {
+                        appData.appPurify.reflection = parsedData.appPurify.reflection;
+                    }
+                    if (parsedData.appPurify && Array.isArray(parsedData.appPurify.records)) {
+                        appData.appPurify.records = parsedData.appPurify.records;
+                    }
+                    
+                    console.log('数据加载成功');
+                } else {
+                    // 尝试从旧版本加载
+                    const oldData = localStorage.getItem('digitalRestPack');
+                    if (oldData) {
+                        console.log('从旧版本迁移数据');
+                        // 这里可以添加从旧版本迁移数据的逻辑
+                        localStorage.removeItem('digitalRestPack');
+                    }
+                }
+            } catch (e) {
+                console.error('加载本地存储数据失败:', e);
+                showToast('加载数据失败，使用默认数据', 'warning');
+            }
+        }
+
+        // 更新所有UI
+        function updateAllUI() {
+            updateInfoDietUI();
+            updateBoundaryUI();
+            updateAsyncConnectionUI();
+            updateAppPurifyUI();
+        }
+
+        // 切换功能模块
+        document.querySelectorAll('.feature-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 更新活动按钮
+                document.querySelectorAll('.feature-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // 隐藏所有功能卡片
+                document.querySelectorAll('.feature-card').forEach(card => {
+                    card.classList.add('hidden');
+                });
+                
+                // 显示目标功能卡片
+                const targetId = this.getAttribute('data-target');
+                const targetCard = document.getElementById(targetId);
+                targetCard.classList.remove('hidden');
+                targetCard.classList.add('fade-in');
+                
+                // 更新当前模块
+                currentModule = targetId;
+                
+                // 移除动画类以便下次触发
+                setTimeout(() => {
+                    targetCard.classList.remove('fade-in');
+                }, 500);
+            });
+        });
+
+        // 信息食谱定制功能
+        function updateInfoDietUI() {
+            const sourcesList = document.getElementById('info-sources-list');
+            const recordsList = document.getElementById('info-diet-records');
+            
+            // 清空现有内容
+            sourcesList.innerHTML = '';
+            recordsList.innerHTML = '';
+            
+            // 更新信息源列表
+            appData.infoDiet.sources.forEach(source => {
+                const sourceItem = document.createElement('div');
+                sourceItem.className = 'source-item';
+                sourceItem.dataset.id = source.id;
+                
+                const typeClass = source.type === 'deep' ? 'deep' : (source.type === 'snack' ? 'snack' : 'neutral');
+                const typeText = source.type === 'deep' ? '深度阅读' : (source.type === 'snack' ? '情绪零食' : '中性信息');
+                
+                sourceItem.innerHTML = `
+                    <div class="source-name">
+                        ${source.name}
+                        <span class="source-type ${typeClass}">${typeText}</span>
+                    </div>
+                    <div class="source-controls">
+                        <div class="percentage-container">
+                            <input type="range" min="0" max="100" value="${source.percentage}" class="percentage-slider" data-id="${source.id}">
+                            <span class="percentage-value">${source.percentage}%</span>
+                        </div>
+                        <button class="btn btn-danger btn-sm delete-source-btn" data-id="${source.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                sourcesList.appendChild(sourceItem);
+            });
+            
+            // 更新统计信息
+            updateInfoDietStats();
+            
+            // 更新存储记录
+            if (appData.infoDiet.records.length > 0) {
+                appData.infoDiet.records.forEach(record => {
+                    const recordItem = document.createElement('div');
+                    recordItem.className = 'record-item';
+                    recordItem.innerHTML = `
+                        <div class="record-info">
+                            <div class="record-name">${record.name}</div>
+                            <div class="record-meta">保存于 ${record.date} | ${record.sourcesCount}个信息源</div>
+                        </div>
+                        <div class="record-actions">
+                            <button class="btn btn-secondary btn-sm load-record-btn" data-id="${record.id}">
+                                <i class="fas fa-upload"></i> 加载
+                            </button>
+                            <button class="btn btn-danger btn-sm delete-record-btn" data-id="${record.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    recordsList.appendChild(recordItem);
+                });
+            } else {
+                recordsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>暂无保存的记录</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">保存您的信息食谱设置后，将显示在这里</p>
+                    </div>
+                `;
+            }
+            
+            // 添加事件监听
+            addInfoDietEventListeners();
+        }
+
+        function updateInfoDietStats() {
+            let deepReadingPercent = 0;
+            let snackPercent = 0;
+            
+            appData.infoDiet.sources.forEach(source => {
+                if (source.type === 'deep') {
+                    deepReadingPercent += source.percentage;
+                } else if (source.type === 'snack') {
+                    snackPercent += source.percentage;
+                }
+            });
+            
+            document.getElementById('deep-reading-percent').textContent = `${deepReadingPercent}%`;
+            document.getElementById('snack-percent').textContent = `${snackPercent}%`;
+            document.getElementById('total-sources').textContent = appData.infoDiet.sources.length;
+        }
+
+        function addInfoDietEventListeners() {
+            // 滑块事件 - 使用事件委托
+            document.getElementById('info-sources-list').addEventListener('input', function(e) {
+                if (e.target.classList.contains('percentage-slider')) {
+                    const id = parseInt(e.target.dataset.id);
+                    const value = parseInt(e.target.value);
+                    const display = e.target.nextElementSibling;
+                    
+                    // 更新数据
+                    const source = appData.infoDiet.sources.find(s => s.id === id);
+                    if (source) {
+                        source.percentage = value;
+                        display.textContent = `${value}%`;
+                        updateInfoDietStats();
+                        saveToLocalStorage();
+                    }
+                }
+            });
+            
+            // 删除信息源按钮 - 事件委托
+            document.getElementById('info-sources-list').addEventListener('click', function(e) {
+                if (e.target.closest('.delete-source-btn')) {
+                    const button = e.target.closest('.delete-source-btn');
+                    const id = parseInt(button.dataset.id);
+                    
+                    if (confirm('确定要删除这个信息源吗？')) {
+                        appData.infoDiet.sources = appData.infoDiet.sources.filter(s => s.id !== id);
+                        updateInfoDietUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                    }
+                }
+            });
+            
+            // 添加信息源按钮
+            document.getElementById('add-source-btn').addEventListener('click', function() {
+                const nameInput = document.getElementById('new-source-name');
+                const typeSelect = document.getElementById('new-source-type');
+                
+                const name = nameInput.value.trim();
+                const type = typeSelect.value;
+                
+                if (name) {
+                    // 生成新ID
+                    const newId = appData.infoDiet.sources.length > 0 ? 
+                        Math.max(...appData.infoDiet.sources.map(s => s.id)) + 1 : 1;
+                    
+                    // 添加新信息源
+                    appData.infoDiet.sources.push({
+                        id: newId,
+                        name: name,
+                        type: type,
+                        percentage: 10
+                    });
+                    
+                    // 清空输入
+                    nameInput.value = '';
+                    typeSelect.value = 'deep';
+                    
+                    // 更新UI
+                    updateInfoDietUI();
+                    saveToLocalStorage();
+                    showSaveSuccess();
+                    
+                    // 显示成功提示
+                    showToast(`成功添加信息源: ${name}`, 'success');
+                } else {
+                    showToast('请输入信息源名称', 'warning');
+                }
+            });
+            
+            // 保存信息食谱按钮
+            document.getElementById('save-info-diet-btn').addEventListener('click', function() {
+                if (appData.infoDiet.sources.length === 0) {
+                    showToast('请先添加信息源', 'warning');
+                    return;
+                }
+                
+                // 显示保存模态框
+                showSaveModal('信息食谱', function(name) {
+                    // 生成新记录
+                    const newId = appData.infoDiet.records.length > 0 ? 
+                        Math.max(...appData.infoDiet.records.map(r => r.id)) + 1 : 1;
+                    
+                    const now = new Date();
+                    const dateStr = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+                    
+                    appData.infoDiet.records.push({
+                        id: newId,
+                        name: name,
+                        date: dateStr,
+                        sourcesCount: appData.infoDiet.sources.length,
+                        sources: JSON.parse(JSON.stringify(appData.infoDiet.sources))
+                    });
+                    
+                    // 更新UI
+                    updateInfoDietUI();
+                    
+                    // 保存到本地存储
+                    if (saveToLocalStorage()) {
+                        showSaveSuccess();
+                        showToast('信息食谱保存成功', 'success');
+                    }
+                });
+            });
+            
+            // 事件委托处理记录按钮
+            document.getElementById('info-diet-records').addEventListener('click', function(e) {
+                // 加载记录按钮
+                if (e.target.closest('.load-record-btn')) {
+                    const button = e.target.closest('.load-record-btn');
+                    const id = parseInt(button.dataset.id);
+                    const record = appData.infoDiet.records.find(r => r.id === id);
+                    
+                    if (record) {
+                        // 加载记录
+                        appData.infoDiet.sources = JSON.parse(JSON.stringify(record.sources));
+                        updateInfoDietUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        showToast(`已加载: ${record.name}`, 'success');
+                    }
+                }
+                
+                // 删除记录按钮
+                if (e.target.closest('.delete-record-btn')) {
+                    const button = e.target.closest('.delete-record-btn');
+                    const id = parseInt(button.dataset.id);
+                    
+                    if (confirm('确定要删除这条记录吗？')) {
+                        appData.infoDiet.records = appData.infoDiet.records.filter(r => r.id !== id);
+                        updateInfoDietUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        showToast('记录已删除', 'success');
+                    }
+                }
+            });
+            
+            // 清空记录按钮
+            document.getElementById('clear-records-btn').addEventListener('click', function() {
+                if (appData.infoDiet.records.length === 0) {
+                    showToast('暂无记录可清空', 'info');
+                    return;
+                }
+                
+                if (confirm('确定要清空所有信息食谱记录吗？此操作不可撤销。')) {
+                    appData.infoDiet.records = [];
+                    updateInfoDietUI();
+                    saveToLocalStorage();
+                    showSaveSuccess();
+                    
+                    showToast('所有记录已清空', 'success');
+                }
+            });
+        }
+
+        // 数字边界守卫功能
+        function updateBoundaryUI() {
+            const boundaryList = document.getElementById('boundary-list');
+            const recordsList = document.getElementById('boundary-records');
+            const badgeOptions = document.querySelectorAll('.badge-option');
+            
+            // 清空现有内容
+            boundaryList.innerHTML = '';
+            recordsList.innerHTML = '';
+            
+            // 更新边界列表
+            appData.boundary.boundaries.forEach(boundary => {
+                const boundaryItem = document.createElement('div');
+                boundaryItem.className = 'boundary-item';
+                boundaryItem.dataset.id = boundary.id;
+                
+                const status = boundary.current <= boundary.limit ? '良好' : '超限';
+                const statusClass = boundary.current <= boundary.limit ? '' : 'over';
+                
+                boundaryItem.innerHTML = `
+                    <div class="boundary-header">
+                        <div class="boundary-title">${boundary.name}</div>
+                        <div class="boundary-status ${statusClass}">${status}</div>
+                    </div>
+                    <div class="boundary-desc">每日限制：${boundary.limit}${boundary.unit}</div>
+                    <div class="boundary-slider-container">
+                        <div class="boundary-limit">
+                            <span>当前：${boundary.current}${boundary.unit}</span>
+                            <span>限制：${boundary.limit}${boundary.unit}</span>
+                        </div>
+                        <input type="range" min="0" max="${boundary.limit * 1.5}" value="${boundary.current}" class="percentage-slider" data-id="${boundary.id}" style="width:100%;">
+                    </div>
+                `;
+                
+                boundaryList.appendChild(boundaryItem);
+            });
+            
+            // 更新警示信息
+            updateBoundaryAlert();
+            
+            // 更新徽章选择
+            badgeOptions.forEach(option => {
+                option.classList.remove('selected');
+                if (option.dataset.badge === appData.boundary.selectedBadge) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // 更新存储记录
+            if (appData.boundary.records.length > 0) {
+                appData.boundary.records.forEach(record => {
+                    const recordItem = document.createElement('div');
+                    recordItem.className = 'record-item';
+                    recordItem.innerHTML = `
+                        <div class="record-info">
+                            <div class="record-name">${record.name}</div>
+                            <div class="record-meta">保存于 ${record.date} | ${record.boundariesCount}个边界设置</div>
+                        </div>
+                        <div class="record-actions">
+                            <button class="btn btn-secondary btn-sm load-boundary-record-btn" data-id="${record.id}">
+                                <i class="fas fa-upload"></i> 加载
+                            </button>
+                            <button class="btn btn-danger btn-sm delete-boundary-record-btn" data-id="${record.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    recordsList.appendChild(recordItem);
+                });
+            } else {
+                recordsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>暂无保存的记录</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">保存您的边界设置后，将显示在这里</p>
+                    </div>
+                `;
+            }
+            
+            // 添加事件监听
+            addBoundaryEventListeners();
+        }
+
+        function updateBoundaryAlert() {
+            const alertElement = document.getElementById('boundary-alert');
+            const alertMessage = document.getElementById('alert-message');
+            
+            let overLimitCount = 0;
+            appData.boundary.boundaries.forEach(boundary => {
+                if (boundary.current > boundary.limit) {
+                    overLimitCount++;
+                }
+            });
+            
+            if (overLimitCount > 0) {
+                alertMessage.textContent = `您有${overLimitCount}个数字边界已超过设定限制。过多数字摄入可能导致注意力分散、焦虑情绪增加。建议调整使用时间或优化信息食谱。`;
+                alertElement.style.display = 'flex';
+            } else {
+                alertMessage.textContent = '您的数字边界状态良好，继续保持！良好的数字边界有助于维持专注力和心理健康。';
+                alertElement.style.display = 'flex';
+            }
+        }
+
+        function addBoundaryEventListeners() {
+            // 边界滑块事件
+            document.getElementById('boundary-list').addEventListener('input', function(e) {
+                if (e.target.classList.contains('percentage-slider')) {
+                    const id = parseInt(e.target.dataset.id);
+                    const value = parseInt(e.target.value);
+                    
+                    // 更新数据
+                    const boundary = appData.boundary.boundaries.find(b => b.id === id);
+                    if (boundary) {
+                        boundary.current = value;
+                        updateBoundaryAlert();
+                        saveToLocalStorage();
+                    }
+                }
+            });
+            
+            // 添加边界按钮
+            document.getElementById('add-boundary-btn').addEventListener('click', function() {
+                const boundaryName = prompt('请输入新边界的名称（例如：游戏时间、短视频浏览等）:');
+                if (boundaryName && boundaryName.trim()) {
+                    const limitStr = prompt('请输入限制值（数字）:');
+                    const unit = prompt('请输入单位（例如：分钟、小时、次）:', '分钟');
+                    
+                    if (limitStr && !isNaN(parseInt(limitStr))) {
+                        const limit = parseInt(limitStr);
+                        
+                        // 生成新ID
+                        const newId = appData.boundary.boundaries.length > 0 ? 
+                            Math.max(...appData.boundary.boundaries.map(b => b.id)) + 1 : 1;
+                        
+                        // 添加新边界
+                        appData.boundary.boundaries.push({
+                            id: newId,
+                            name: boundaryName.trim(),
+                            current: Math.min(limit, Math.floor(limit * 0.8)),
+                            limit: limit,
+                            unit: unit,
+                            type: 'custom'
+                        });
+                        
+                        // 更新UI
+                        updateBoundaryUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        showToast(`成功添加边界: ${boundaryName.trim()}`, 'success');
+                    }
+                }
+            });
+            
+            // 徽章选择事件
+            document.querySelectorAll('.badge-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const badge = this.dataset.badge;
+                    appData.boundary.selectedBadge = badge;
+                    updateBoundaryUI();
+                    saveToLocalStorage();
+                    showSaveSuccess();
+                    
+                    const badgeName = this.querySelector('.badge-title').textContent;
+                    showToast(`已选择徽章: ${badgeName}`, 'success');
+                });
+            });
+            
+            // 保存边界设置按钮
+            document.getElementById('save-boundary-btn').addEventListener('click', function() {
+                if (appData.boundary.boundaries.length === 0) {
+                    showToast('请先添加边界设置', 'warning');
+                    return;
+                }
+                
+                // 显示保存模态框
+                showSaveModal('数字边界设置', function(name) {
+                    // 生成新记录
+                    const newId = appData.boundary.records.length > 0 ? 
+                        Math.max(...appData.boundary.records.map(r => r.id)) + 1 : 1;
+                    
+                    const now = new Date();
+                    const dateStr = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+                    
+                    appData.boundary.records.push({
+                        id: newId,
+                        name: name,
+                        date: dateStr,
+                        boundariesCount: appData.boundary.boundaries.length,
+                        boundaries: JSON.parse(JSON.stringify(appData.boundary.boundaries)),
+                        selectedBadge: appData.boundary.selectedBadge
+                    });
+                    
+                    // 更新UI
+                    updateBoundaryUI();
+                    
+                    // 保存到本地存储
+                    if (saveToLocalStorage()) {
+                        showSaveSuccess();
+                        showToast('边界设置保存成功', 'success');
+                    }
+                });
+            });
+            
+            // 事件委托处理边界记录按钮
+            document.getElementById('boundary-records').addEventListener('click', function(e) {
+                // 加载记录按钮
+                if (e.target.closest('.load-boundary-record-btn')) {
+                    const button = e.target.closest('.load-boundary-record-btn');
+                    const id = parseInt(button.dataset.id);
+                    const record = appData.boundary.records.find(r => r.id === id);
+                    
+                    if (record) {
+                        // 加载记录
+                        appData.boundary.boundaries = JSON.parse(JSON.stringify(record.boundaries));
+                        appData.boundary.selectedBadge = record.selectedBadge;
+                        updateBoundaryUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        showToast(`已加载: ${record.name}`, 'success');
+                    }
+                }
+                
+                // 删除记录按钮
+                if (e.target.closest('.delete-boundary-record-btn')) {
+                    const button = e.target.closest('.delete-boundary-record-btn');
+                    const id = parseInt(button.dataset.id);
+                    
+                    if (confirm('确定要删除这条记录吗？')) {
+                        appData.boundary.records = appData.boundary.records.filter(r => r.id !== id);
+                        updateBoundaryUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        showToast('记录已删除', 'success');
+                    }
+                }
+            });
+            
+            // 清空边界记录按钮
+            document.getElementById('clear-boundary-records-btn').addEventListener('click', function() {
+                if (appData.boundary.records.length === 0) {
+                    showToast('暂无记录可清空', 'info');
+                    return;
+                }
+                
+                if (confirm('确定要清空所有边界设置记录吗？此操作不可撤销。')) {
+                    appData.boundary.records = [];
+                    updateBoundaryUI();
+                    saveToLocalStorage();
+                    showSaveSuccess();
+                    
+                    showToast('所有记录已清空', 'success');
+                }
+            });
+        }
+
+        // 异步连接信物功能 - 改进版本
+        function updateAsyncConnectionUI() {
+            const recordsList = document.getElementById('message-records');
+            const charCount = document.getElementById('char-count');
+            const messageInput = document.getElementById('message-input');
+            const dateInput = document.getElementById('specific-date-input');
+            
+            // 更新字符计数
+            charCount.textContent = messageInput.value.length;
+            
+            // 设置日期输入的最小值（明天）
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            dateInput.min = tomorrowStr;
+            
+            // 更新存储记录
+            recordsList.innerHTML = '';
+            
+            if (appData.asyncConnection.messages.length > 0) {
+                // 按日期排序（最新的在前面）
+                const sortedMessages = [...appData.asyncConnection.messages].sort((a, b) => {
+                    // 尝试解析日期进行排序
+                    try {
+                        const dateA = new Date(a.originalDate || a.date);
+                        const dateB = new Date(b.originalDate || b.date);
+                        return dateB - dateA;
+                    } catch {
+                        return 0;
+                    }
+                });
+                
+                sortedMessages.forEach(message => {
+                    const recordItem = document.createElement('div');
+                    recordItem.className = 'record-item';
+                    recordItem.dataset.date = message.originalDate || message.date;
+                    recordItem.innerHTML = `
+                        <div class="record-info">
+                            <div class="record-name">${message.date} - ${message.mood}</div>
+                            <div class="record-meta">${message.content.substring(0, 50)}${message.content.length > 50 ? '...' : ''}</div>
+                        </div>
+                        <div class="record-actions">
+                            <button class="btn btn-secondary btn-sm view-message-btn" data-id="${message.id}">
+                                <i class="fas fa-eye"></i> 查看
+                            </button>
+                            <button class="btn btn-danger btn-sm delete-message-btn" data-id="${message.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    recordsList.appendChild(recordItem);
+                });
+            } else {
+                recordsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>暂无漂流瓶记录</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">写下您的思绪并投入漂流瓶</p>
+                    </div>
+                `;
+            }
+            
+            // 添加事件监听
+            addAsyncConnectionEventListeners();
+        }
+
+        function addAsyncConnectionEventListeners() {
+            const messageInput = document.getElementById('message-input');
+            const charCount = document.getElementById('char-count');
+            
+            // 字符计数更新
+            messageInput.addEventListener('input', function() {
+                charCount.textContent = this.value.length;
+            });
+            
+            // 发送给未来按钮
+            document.getElementById('send-to-future-btn').addEventListener('click', function() {
+                const message = messageInput.value.trim();
+                
+                if (message.length < 10) {
+                    showToast('请至少输入10个字符', 'warning');
+                    return;
+                }
+                
+                if (message.length > 500) {
+                    showToast('消息不能超过500个字符', 'warning');
+                    return;
+                }
+                
+                // 生成新消息 - 发送给一周后的自己
+                const newId = appData.asyncConnection.messages.length > 0 ? 
+                    Math.max(...appData.asyncConnection.messages.map(m => m.id)) + 1 : 1;
+                
+                const futureDate = new Date();
+                futureDate.setDate(futureDate.getDate() + 7);
+                const dateStr = `${futureDate.getFullYear()}年${futureDate.getMonth()+1}月${futureDate.getDate()}日`;
+                const originalDate = futureDate.toISOString().split('T')[0];
+                
+                // 简单情绪分析
+                const mood = analyzeMessageMood(message);
+                
+                appData.asyncConnection.messages.push({
+                    id: newId,
+                    date: dateStr,
+                    originalDate: originalDate,
+                    content: message,
+                    mood: mood
+                });
+                
+                // 清空输入
+                messageInput.value = '';
+                charCount.textContent = '0';
+                
+                // 更新UI
+                updateAsyncConnectionUI();
+                saveToLocalStorage();
+                showSaveSuccess();
+                
+                // 显示消息
+                document.getElementById('display-date').textContent = dateStr;
+                document.getElementById('display-mood').textContent = mood;
+                document.getElementById('display-content').textContent = message;
+                
+                showToast('您的思绪已投入漂流瓶，将在7天后与您重逢', 'success');
+            });
+            
+            // 随机抽取消息按钮
+            document.getElementById('random-message-btn').addEventListener('click', function() {
+                if (appData.asyncConnection.messages.length === 0) {
+                    showToast('暂无漂流瓶记录', 'info');
+                    return;
+                }
+                
+                const randomIndex = Math.floor(Math.random() * appData.asyncConnection.messages.length);
+                const message = appData.asyncConnection.messages[randomIndex];
+                
+                document.getElementById('display-date').textContent = message.date;
+                document.getElementById('display-mood').textContent = message.mood;
+                document.getElementById('display-content').textContent = message.content;
+                
+                showToast('已随机抽取一个漂流瓶', 'success');
+            });
+            
+            // 发送给特定日期按钮
+            document.getElementById('send-to-specific-date-btn').addEventListener('click', function() {
+                const message = messageInput.value.trim();
+                const dateInput = document.getElementById('specific-date-input');
+                const selectedDate = dateInput.value;
+                
+                if (message.length < 10) {
+                    showToast('请至少输入10个字符', 'warning');
+                    return;
+                }
+                
+                if (!selectedDate) {
+                    showToast('请选择未来日期', 'warning');
+                    return;
+                }
+                
+                // 检查是否选择了未来日期
+                const selectedDateObj = new Date(selectedDate);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                if (selectedDateObj <= today) {
+                    showToast('请选择未来的日期', 'warning');
+                    return;
+                }
+                
+                // 生成新消息
+                const newId = appData.asyncConnection.messages.length > 0 ? 
+                    Math.max(...appData.asyncConnection.messages.map(m => m.id)) + 1 : 1;
+                
+                const dateStr = `${selectedDateObj.getFullYear()}年${selectedDateObj.getMonth()+1}月${selectedDateObj.getDate()}日`;
+                
+                // 简单情绪分析
+                const mood = analyzeMessageMood(message);
+                
+                appData.asyncConnection.messages.push({
+                    id: newId,
+                    date: dateStr,
+                    originalDate: selectedDate,
+                    content: message,
+                    mood: mood
+                });
+                
+                // 清空输入
+                messageInput.value = '';
+                charCount.textContent = '0';
+                dateInput.value = '';
+                
+                // 更新UI
+                updateAsyncConnectionUI();
+                saveToLocalStorage();
+                showSaveSuccess();
+                
+                showToast(`您的思绪已发送给${dateStr}的自己`, 'success');
+            });
+            
+            // 删除特定日期消息按钮
+            document.getElementById('clear-date-messages-btn').addEventListener('click', function() {
+                const dateInput = document.getElementById('specific-date-input');
+                const selectedDate = dateInput.value;
+                
+                if (!selectedDate) {
+                    showToast('请选择要删除的日期', 'warning');
+                    return;
+                }
+                
+                const dateStr = formatDateToChinese(selectedDate);
+                const countBefore = appData.asyncConnection.messages.length;
+                
+                // 删除该日期的所有消息
+                appData.asyncConnection.messages = appData.asyncConnection.messages.filter(m => 
+                    m.originalDate !== selectedDate
+                );
+                
+                const countAfter = appData.asyncConnection.messages.length;
+                const deletedCount = countBefore - countAfter;
+                
+                if (deletedCount > 0) {
+                    // 清空输入
+                    dateInput.value = '';
+                    
+                    // 更新UI
+                    updateAsyncConnectionUI();
+                    saveToLocalStorage();
+                    showSaveSuccess();
+                    
+                    showToast(`已删除${dateStr}的${deletedCount}条消息`, 'success');
+                } else {
+                    showToast(`在${dateStr}没有找到消息`, 'info');
+                }
+            });
+            
+            // 事件委托处理消息记录按钮
+            document.getElementById('message-records').addEventListener('click', function(e) {
+                // 查看消息按钮
+                if (e.target.closest('.view-message-btn')) {
+                    const button = e.target.closest('.view-message-btn');
+                    const id = parseInt(button.dataset.id);
+                    const message = appData.asyncConnection.messages.find(m => m.id === id);
+                    
+                    if (message) {
+                        document.getElementById('display-date').textContent = message.date;
+                        document.getElementById('display-mood').textContent = message.mood;
+                        document.getElementById('display-content').textContent = message.content;
+                        
+                        showToast('已显示消息', 'success');
+                    }
+                }
+                
+                // 删除消息按钮
+                if (e.target.closest('.delete-message-btn')) {
+                    const button = e.target.closest('.delete-message-btn');
+                    const id = parseInt(button.dataset.id);
+                    const message = appData.asyncConnection.messages.find(m => m.id === id);
+                    
+                    if (message && confirm(`确定要删除${message.date}的消息吗？`)) {
+                        appData.asyncConnection.messages = appData.asyncConnection.messages.filter(m => m.id !== id);
+                        updateAsyncConnectionUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        showToast('消息已删除', 'success');
+                    }
+                }
+            });
+            
+            // 清空消息记录按钮
+            document.getElementById('clear-message-records-btn').addEventListener('click', function() {
+                if (appData.asyncConnection.messages.length === 0) {
+                    showToast('暂无记录可清空', 'info');
+                    return;
+                }
+                
+                if (confirm('确定要清空所有漂流瓶记录吗？此操作不可撤销。')) {
+                    appData.asyncConnection.messages = [];
+                    updateAsyncConnectionUI();
+                    saveToLocalStorage();
+                    showSaveSuccess();
+                    
+                    showToast('所有漂流瓶记录已清空', 'success');
+                }
+            });
+        }
+
+        // 应用使用感净化插件功能
+        function updateAppPurifyUI() {
+            const notificationList = document.getElementById('notification-list');
+            const recordsList = document.getElementById('purify-records');
+            const themeOptions = document.querySelectorAll('.visual-option');
+            const reflectionInput = document.getElementById('purify-reflection');
+            
+            // 清空现有内容
+            notificationList.innerHTML = '';
+            recordsList.innerHTML = '';
+            
+            // 更新主题选择
+            themeOptions.forEach(option => {
+                option.classList.remove('selected');
+                if (option.dataset.theme === appData.appPurify.selectedTheme) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // 更新通知列表
+            appData.appPurify.notifications.forEach(notification => {
+                const notificationItem = document.createElement('div');
+                notificationItem.className = 'notification-item';
+                notificationItem.dataset.id = notification.id;
+                
+                notificationItem.innerHTML = `
+                    <div class="notification-info">
+                        <div class="notification-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="notification-details">
+                            <h4>${notification.name}</h4>
+                            <p>${notification.suggestion}</p>
+                        </div>
+                    </div>
+                    <label class="notification-toggle">
+                        <input type="checkbox" ${notification.enabled ? 'checked' : ''} data-id="${notification.id}">
+                        <span class="notification-slider"></span>
+                    </label>
+                `;
+                
+                notificationList.appendChild(notificationItem);
+            });
+            
+            // 更新感受记录
+            reflectionInput.value = appData.appPurify.reflection;
+            
+            // 更新存储记录
+            if (appData.appPurify.records.length > 0) {
+                appData.appPurify.records.forEach(record => {
+                    const recordItem = document.createElement('div');
+                    recordItem.className = 'record-item';
+                    recordItem.innerHTML = `
+                        <div class="record-info">
+                            <div class="record-name">${record.name}</div>
+                            <div class="record-meta">保存于 ${record.date} | 主题: ${record.theme}</div>
+                        </div>
+                        <div class="record-actions">
+                            <button class="btn btn-secondary btn-sm load-purify-record-btn" data-id="${record.id}">
+                                <i class="fas fa-upload"></i> 加载
+                            </button>
+                            <button class="btn btn-danger btn-sm delete-purify-record-btn" data-id="${record.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    recordsList.appendChild(recordItem);
+                });
+            } else {
+                recordsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>暂无保存的记录</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">保存您的净化方案后，将显示在这里</p>
+                    </div>
+                `;
+            }
+            
+            // 添加事件监听
+            addAppPurifyEventListeners();
+        }
+
+        function addAppPurifyEventListeners() {
+            // 主题选择事件
+            document.querySelectorAll('.visual-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const theme = this.dataset.theme;
+                    appData.appPurify.selectedTheme = theme;
+                    updateAppPurifyUI();
+                    saveToLocalStorage();
+                    showSaveSuccess();
+                    
+                    const themeName = this.querySelector('.visual-title').textContent;
+                    showToast(`已切换至主题: ${themeName}`, 'success');
+                });
+            });
+            
+            // 通知开关事件
+            document.getElementById('notification-list').addEventListener('change', function(e) {
+                if (e.target.type === 'checkbox') {
+                    const id = parseInt(e.target.dataset.id);
+                    const notification = appData.appPurify.notifications.find(n => n.id === id);
+                    
+                    if (notification) {
+                        notification.enabled = e.target.checked;
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        const status = e.target.checked ? '开启' : '关闭';
+                        showToast(`已${status}通知: ${notification.name}`, 'success');
+                    }
+                }
+            });
+            
+            // 感受记录输入事件
+            document.getElementById('purify-reflection').addEventListener('input', function() {
+                appData.appPurify.reflection = this.value;
+                saveToLocalStorage();
+            });
+            
+            // 保存净化方案按钮
+            document.getElementById('save-purify-btn').addEventListener('click', function() {
+                // 显示保存模态框
+                showSaveModal('净化方案', function(name) {
+                    // 生成新记录
+                    const newId = appData.appPurify.records.length > 0 ? 
+                        Math.max(...appData.appPurify.records.map(r => r.id)) + 1 : 1;
+                    
+                    const now = new Date();
+                    const dateStr = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+                    
+                    appData.appPurify.records.push({
+                        id: newId,
+                        name: name,
+                        date: dateStr,
+                        theme: appData.appPurify.selectedTheme,
+                        notifications: JSON.parse(JSON.stringify(appData.appPurify.notifications)),
+                        reflection: appData.appPurify.reflection
+                    });
+                    
+                    // 更新UI
+                    updateAppPurifyUI();
+                    
+                    // 保存到本地存储
+                    if (saveToLocalStorage()) {
+                        showSaveSuccess();
+                        showToast('净化方案保存成功', 'success');
+                    }
+                });
+            });
+            
+            // 事件委托处理净化记录按钮
+            document.getElementById('purify-records').addEventListener('click', function(e) {
+                // 加载记录按钮
+                if (e.target.closest('.load-purify-record-btn')) {
+                    const button = e.target.closest('.load-purify-record-btn');
+                    const id = parseInt(button.dataset.id);
+                    const record = appData.appPurify.records.find(r => r.id === id);
+                    
+                    if (record) {
+                        // 加载记录
+                        appData.appPurify.selectedTheme = record.theme;
+                        appData.appPurify.notifications = JSON.parse(JSON.stringify(record.notifications));
+                        appData.appPurify.reflection = record.reflection;
+                        updateAppPurifyUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        showToast(`已加载: ${record.name}`, 'success');
+                    }
+                }
+                
+                // 删除记录按钮
+                if (e.target.closest('.delete-purify-record-btn')) {
+                    const button = e.target.closest('.delete-purify-record-btn');
+                    const id = parseInt(button.dataset.id);
+                    
+                    if (confirm('确定要删除这条记录吗？')) {
+                        appData.appPurify.records = appData.appPurify.records.filter(r => r.id !== id);
+                        updateAppPurifyUI();
+                        saveToLocalStorage();
+                        showSaveSuccess();
+                        
+                        showToast('记录已删除', 'success');
+                    }
+                }
+            });
+            
+            // 清空净化记录按钮
+            document.getElementById('clear-purify-records-btn').addEventListener('click', function() {
+                if (appData.appPurify.records.length === 0) {
+                    showToast('暂无记录可清空', 'info');
+                    return;
+                }
+                
+                if (confirm('确定要清空所有净化方案记录吗？此操作不可撤销。')) {
+                    appData.appPurify.records = [];
+                    updateAppPurifyUI();
+                    saveToLocalStorage();
+                    showSaveSuccess();
+                    
+                    showToast('所有记录已清空', 'success');
+                }
+            });
+        }
+
+        // 辅助函数
+        function analyzeMessageMood(message) {
+            const positiveWords = ['开心', '快乐', '幸福', '平静', '满足', '专注', '进步', '成长', '感恩', '放松', '安宁', '希望', '乐观'];
+            const negativeWords = ['焦虑', '压力', '疲惫', '难过', '失望', '烦躁', '孤独', '迷茫', '沮丧', '紧张', '担忧', '烦躁', '愤怒'];
+            
+            let positiveCount = 0;
+            let negativeCount = 0;
+            
+            positiveWords.forEach(word => {
+                if (message.includes(word)) positiveCount++;
+            });
+            
+            negativeWords.forEach(word => {
+                if (message.includes(word)) negativeCount++;
+            });
+            
+            if (positiveCount > negativeCount) return '积极';
+            if (negativeCount > positiveCount) return '平静';
+            return '中性';
+        }
+
+        function formatDateToChinese(dateString) {
+            try {
+                const date = new Date(dateString);
+                return `${date.getFullYear()}年${date.getMonth()+1}月${date.getDate()}日`;
+            } catch {
+                return dateString;
+            }
+        }
+
+        function showSaveModal(title, callback) {
+            const modal = document.getElementById('save-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const saveNameInput = document.getElementById('save-name-input');
+            const modalClose = document.getElementById('modal-close');
+            const modalCancel = document.getElementById('modal-cancel');
+            const modalSave = document.getElementById('modal-save');
+            
+            // 设置模态框标题
+            modalTitle.textContent = `保存${title}`;
+            
+            // 清空输入
+            saveNameInput.value = '';
+            
+            // 设置回调
+            saveCallback = callback;
+            
+            // 显示模态框
+            modal.classList.add('active');
+            setTimeout(() => saveNameInput.focus(), 100);
+            
+            // 关闭模态框函数
+            function closeModal() {
+                modal.classList.remove('active');
+                saveCallback = null;
+            }
+            
+            // 事件监听
+            modalClose.onclick = closeModal;
+            modalCancel.onclick = closeModal;
+            
+            modalSave.onclick = function() {
+                const name = saveNameInput.value.trim();
+                if (name) {
+                    closeModal();
+                    if (saveCallback) saveCallback(name);
+                } else {
+                    showToast('请输入保存名称', 'warning');
+                }
+            };
+            
+            // 点击模态框背景关闭
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            };
+            
+            // 按ESC键关闭
+            document.addEventListener('keydown', function escHandler(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    document.removeEventListener('keydown', escHandler);
+                }
+            });
+        }
+
+        function showToast(message, type = 'info') {
+            // 创建Toast元素
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+            
+            // 样式
+            toast.style.position = 'fixed';
+            toast.style.bottom = '30px';
+            toast.style.right = '30px';
+            toast.style.padding = '14px 22px';
+            toast.style.borderRadius = 'var(--border-radius-sm)';
+            toast.style.color = 'white';
+            toast.style.fontWeight = '600';
+            toast.style.zIndex = '1000';
+            toast.style.boxShadow = '0 8px 25px rgba(0,0,0,0.15)';
+            toast.style.transform = 'translateY(30px)';
+            toast.style.opacity = '0';
+            toast.style.transition = 'all 0.4s ease';
+            toast.style.fontSize = '1rem';
+            
+            // 根据类型设置背景色
+            if (type === 'success') {
+                toast.style.background = 'linear-gradient(135deg, var(--success) 0%, #2f855a 100%)';
+            } else if (type === 'warning') {
+                toast.style.background = 'linear-gradient(135deg, var(--warning) 0%, #c05621 100%)';
+            } else if (type === 'danger') {
+                toast.style.background = 'linear-gradient(135deg, var(--danger) 0%, #c53030 100%)';
+            } else {
+                toast.style.background = 'linear-gradient(135deg, var(--info) 0%, #2b6cb0 100%)';
+            }
+            
+            // 添加到页面
+            document.body.appendChild(toast);
+            
+            // 触发动画
+            setTimeout(() => {
+                toast.style.transform = 'translateY(0)';
+                toast.style.opacity = '1';
+            }, 10);
+            
+            // 3秒后移除
+            setTimeout(() => {
+                toast.style.transform = 'translateY(30px)';
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 400);
+            }, 3500);
+        }
+        
+        function showSaveSuccess() {
+            const successElement = document.getElementById('save-success');
+            successElement.classList.add('show');
+            
+            setTimeout(() => {
+                successElement.classList.remove('show');
+            }, 2500);
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initData();
+            
+            // 显示欢迎消息
+            setTimeout(() => {
+                showToast('欢迎使用数字生命体憩包！愿您在此找到数字世界的宁静角落。', 'success');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
